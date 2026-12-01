@@ -1,0 +1,91 @@
+<!-- profile.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Page</title>
+    <link rel="stylesheet" href="{% static 'stylesheet/profile.css' %}">
+</head>
+<body>
+    <div class="header-container">
+        <a href="{% url 'home' %}" class="home-link">
+            <img src="{% static 'src/logo1.png' %}" alt="Back to Overview" class="back-image">
+        </a>
+        <h1 class="quiz-title">
+            <span class="campus-text">Campus</span>
+            <span class="quest-text">Quest</span>
+        </h1>
+    </div>
+
+    <div class="profile-container">
+        <div class="profile-header">
+            <h2>Profile</h2>
+            <div class="profile-picture-container">
+                {% if profile.profile_picture %}
+                    <img src="{{ profile.profile_picture.url }}" alt="Profile Picture">
+                {% else %}
+                    <img src="{% static 'src/default-profile.jpg' %}" alt="Default Profile Picture">
+                {% endif %}
+                <div class="camera-icon" onclick="document.getElementById('profile-picture-upload').click();">
+                    <img src="{% static 'src/camera-icon.png' %}" alt="Upload Picture">
+                </div>
+                <input type="file" id="profile-picture-upload" name="profile_picture" accept="image/*" style="display: none;">
+            </div>
+        </div>
+
+        <form id="profile-form" method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="profile-row">
+                <label for="first-name">First Name:</label>
+                <input type="text" id="first-name" name="first_name" value="{{ form.first_name.value }}">
+            </div>
+            <div class="profile-row">
+                <label for="last-name">Last Name:</label>
+                <input type="text" id="last-name" name="last_name" value="{{ form.last_name.value }}">
+            </div>
+            <div class="profile-row">
+                <label for="middle-name">Middle Name:</label>
+                <input type="text" id="middle-name" name="middle_name" value="{{ form.middle_name.value }}">
+            </div>
+            <div class="profile-row">
+                <label for="phone-number">Phone Number:</label>
+                <input type="text" id="phone-number" name="phone_number" value="{{ form.phone_number.value }}">
+            </div>
+            <div class="profile-row">
+                <label for="birthdate">Birthdate:</label>
+                <input type="date" id="birthdate" name="birthdate" value="{{ form.birthdate.value }}">
+            </div>
+            <div class="profile-row">
+                <label for="program">Program:</label>
+                <input type="text" id="program" name="program" value="{{ form.program.value }}">
+            </div>
+
+            <div class="profile-buttons">
+                <button type="submit" class="save-button">Save Changes</button>
+                <a href="{% url 'logout' %}" onclick="return confirm('Are you sure you want to logout?');" class="logout-button">Logout</a>
+            </div>
+        </form>
+    </div>
+    <script>
+        function toggleDropdown() {
+        const dropdown = document.getElementById("dropdown-menu");
+        dropdown.style.display = (dropdown.style.display === "block") ? "none" : "block";
+    }
+
+    function confirmLogout() {
+        return confirm("Are you sure you want to logout?");
+    }
+
+    document.addEventListener("click", function(event) {
+        const profileIcon = document.querySelector(".profile-icon");
+        const dropdown = document.getElementById("dropdown-menu");
+
+        if (!profileIcon.contains(event.target)) {
+            dropdown.style.display = "none";
+        }
+    });
+    </script>
+</body>
+</html>

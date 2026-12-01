@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        {% load static %}
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>BIT Drafting Course Overview</title>
+        <link rel="stylesheet" href="{% static 'stylesheet/overview.css' %}">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+        <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    </head>
+<body>
+
+    <header>
+        <div class="header-left">
+            
+            <a href="{% url 'home' %}">
+                <img src="{% static 'src/ctulogo.jpg' %}" alt="BSIT Logo" class="logo">
+            </a>
+            <h1 class="main-title">BIT Drafting Course Overview</h1>
+        </div>
+        
+        <div class="profile-icon" onclick="toggleDropdown()">
+            <i class="fas fa-user-circle"></i>
+            <div id="dropdown-menu" class="dropdown-menu">
+                <a href="{% url 'profile' %}">Profile</a>
+                <a href="{% url 'login' %}" onclick="return confirmLogout()">Logout</a>
+            </div>            
+        </div>
+    </header>
+    
+    <br>
+    <section id="course-overview" class="section-container">
+        <h2 class="section-title">About the BIT-Major in Drafting Program</h2>
+        <br>
+        <br>
+        <img src="{% static 'src/bitlogo.jpg' %}">
+       <br><br>
+        <p class="section-description">At Cebu Technological University (CTU) Argao, the BIT (Bachelor of Industrial Technology) with a major in Drafting focuses on training students in technical drawing and design skills. This program combines principles of industrial technology and engineering drawing, teaching students to create precise technical diagrams, blueprints, and 3D models. Key areas include:
+            <br><br>
+            1. Technical Drafting – Mastery of manual and computer-aided drafting (CAD) for engineering and architectural designs.
+            <br>
+            2. Construction and Design Principles – Fundamentals of construction, architectural detailing, and engineering principles.
+            <br>
+            3. Computer-Aided Design (CAD) – Extensive training in CAD software to create digital models and technical illustrations.
+            <br>
+            4. Project Planning and Visualization – Skills for creating detailed plans, including layouts, schematics, and 3D visualizations of design concepts.
+           <br><br>
+           The BIT Drafting major prepares students for roles as CAD operators, drafters, and designers in industries like construction, architecture, and manufacturing.
+
+
+        </p>
+        
+    </section>
+<br><br>
+    <h2 class="section-title">Meet Our Faculty</h2>
+    <section id="faculty" class="section-containers">
+       
+        <br>
+        <div class="faculty-list">
+            <div class="faculty-member">
+                <img src="{% static 'src/boy.jpg' %}" alt="Prof. Arnaldo B. Almirante" class="faculty-photo clickable-photo">
+                <h3 class="faculty-name">Prof. Arnaldo B. Almirante</h3>
+                <p class="faculty-info">Chairperson of the BIT-Major in Drafting.</p>
+            </div>
+            <div class="faculty-member">
+                <img src="{% static 'src/lim.jpg' %}" alt="Prof. Joanna Hel P. Lim" class="faculty-photo clickable-photo">
+                <h3 class="faculty-name">Prof. Joanna Hel P. Lim</h3>
+                <p class="faculty-info">Instructor</p>
+            </div>
+            <div class="faculty-member">
+                <img src="{% static 'src/boy.jpg' %}" alt="Prof. Rodney John Galeos" class="faculty-photo clickable-photo">
+                <h3 class="faculty-name"> Prof. Rodney John Galeos</h3>
+                <p class="faculty-info">Instructor</p>
+            </div>
+
+            <div class="faculty-member">
+                <img src="{% static 'src/boy.jpg' %}" alt="Prof. Jhon Rey B. Bitanga" class="faculty-photo clickable-photo">
+                <h3 class="faculty-name"> Prof. Jhon Rey B. Bitanga</h3>
+                <p class="faculty-info">Part-Time Instructor</p>
+            </div>
+            <div class="faculty-member">
+                <img src="{% static 'src/boy.jpg' %}" alt="Prof. Joselito M. Manayon" class="faculty-photo clickable-photo">
+                <h3 class="faculty-name"> Prof. Joselito M. Manayon</h3>
+                <p class="faculty-info">Part-Time Instructor</p>
+            </div>
+           
+        </div>
+    </section>
+
+    <section id="continue" class="section-containerss clearfix">
+        <a href="{% url 'quizbit-drafting' %}" id="openQuiz" class="quiz-btn">START</a>
+    </section>
+
+    
+    <div id="imageModal" class="modal">
+        <span id="closeModal" class="close">&times;</span>
+        <img class="modal-content" id="modalImage">
+    </div>
+
+    
+    <script src="{% static 'scripts/bsit.js' %}"></script> 
+
+    <script>
+        function toggleDropdown() {
+            const dropdown = document.getElementById("dropdown-menu");
+            dropdown.style.display = (dropdown.style.display === "block") ? "none" : "block";
+        }
+    
+        // Confirmation prompt for logout
+        function confirmLogout() {
+            return confirm("Are you sure you want to logout?");
+        }
+    
+        // Close the dropdown if clicked outside
+        document.addEventListener("click", function(event) {
+            const profileIcon = document.querySelector(".profile-icon");
+            const dropdown = document.getElementById("dropdown-menu");
+    
+            if (!profileIcon.contains(event.target)) {
+                dropdown.style.display = "none";
+            }
+        });
+    </script>
+    
+</body>
+</html>

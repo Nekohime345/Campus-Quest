@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log In</title>
+    <link rel="stylesheet" href="{% static 'stylesheet/styles.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background">
+        <video autoplay muted loop class="bg-video">
+            <source src="{% static 'src/background.mp4' %}" type="video/mp4">
+        </video>
+        <div class="content">
+            <div class="login-container">
+                <form method="POST" action="{% url 'login' %}" id="login-form">
+                    {% csrf_token %}
+                    <h2 style="font-family: 'Press Start 2P', cursive;">Login</h2>
+                    
+                    <input type="text" name="username" placeholder="Username" class="login-input" required>
+                    <input type="password" name="password" placeholder="Password" class="login-input" required>
+                    
+                    {% if messages %}
+                        <div style="font-family: 'Press Start 2P', cursive; font-size: 9px; color:red;">
+                            {% for message in messages %}
+                                <p>{{ message }}</p>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+
+                    <button type="submit" class="login-button" style="font-family: 'Press Start 2P', cursive;">Log In</button>
+
+                    <p style="color: black; font-family: 'Press Start 2P', cursive; font-size: 9px;">
+                        Don't have an account? 
+                        <a href="{% url 'signup' %}" class="link">Sign Up</a> 
+                    </p>
+                </form>                   
+            </div>
+        </div>
+    </div>
+</body>
+</html>

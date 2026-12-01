@@ -1,0 +1,423 @@
+html, body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;  /* Prevent scrolling */
+    width: 100%;
+    height: 100%;
+}
+
+canvas {
+    margin: 0;
+    display: block;  /* Removes any default inline space */
+}
+
+body {
+    font-family: 'Press Start 2P';
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+    position: relative;
+}
+
+#background-video {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 100vw;
+    height: 100vh;
+    transform: translate(-50%, -50%);
+    z-index: -1;
+    object-fit: cover;
+}
+
+#background-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.2); 
+    z-index: 0;
+}
+
+.header-container {
+    display: flex;
+    align-items: center;
+    padding: 1px;
+    background-color: rgb(57, 136, 60); 
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3); 
+    width: 100%; 
+    position: fixed; 
+    top: 0;
+    left: 0;
+    z-index: 1000; 
+}
+
+.back-image {
+    width: 60px;
+    height: 60px;
+    cursor: pointer;
+    border-radius: 50%;
+}
+
+.quiz-title {
+    display: flex;
+    align-items: center;
+    margin-left: 20px;
+    flex-grow: 1; /* Space between title and profile icon */
+}
+
+.campus-text {
+    font-size: 25px;
+    font-weight: bold;
+    color: #fff;
+}
+
+.quest-text {
+    font-size: 20px;
+    font-weight: bold;
+    color: #ffd700;
+    margin-left: 10px;
+}
+
+/* Profile Icon */
+.profile-icon {
+    position: relative;
+    margin-right: 20px;
+    font-size: 30px;
+    color: white;
+    cursor: pointer;
+}
+
+.profile-icon .dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 45px;
+    right: 0;
+    background-color: rgb(212, 240, 217);
+    border-radius: 5px;
+    padding: 10px;
+    text-align: center;
+    z-index: 1001;
+}
+
+.profile-icon:hover .dropdown-menu {
+    display: block;
+}
+
+.dropdown-menu a {
+    display: block;
+    color: #000000;
+    text-decoration: none;
+    font-size: 20px;
+    padding: 8px;
+}
+
+.dropdown-menu a:hover {
+    background-color: #ffffff;
+}
+
+/* From Uiverse.io by 3bdel3ziz-T */ 
+.burger {
+    position: absolute;
+    z-index: 1000;
+    right: 10px;
+    bottom: 10px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+    cursor: pointer;
+    transition: 300ms;
+    border-radius: 10px;
+    background: #39883C;
+    box-shadow: 2px 2px #000000;
+  }
+  .burger input[type="checkbox"] {
+    appearance: none;
+    transition: 300ms;
+  }
+  
+  .burger::before,
+  .burger::after {
+    content: "";
+    transition: 300ms;
+    transform-origin: center center;
+  }
+  
+  .burger::before {
+    transform: translateY(8px);
+  }
+  .burger::after {
+    transform: translateY(-8px);
+  }
+  .burger .line,
+  .burger::before,
+  .burger::after {
+    width: 25px;
+    height: 5px;
+    display: block;
+    background-color: #ffffff;
+    border-radius: 1px;
+    position: absolute;
+  }
+  
+  .burger .line:checked {
+    width: 0;
+    transition-delay: 100ms;
+  }
+  .burger:has(.line:checked)::before {
+    animation: animation1 400ms ease-out 0s 1 both;
+  }
+  .burger:has(.line:checked)::after {
+    animation: animation2 400ms ease-out 0s 1 both;
+  }
+  
+  .burger:hover {
+    background: #39883C;
+    border-radius: 50%;
+  }
+  
+  .burger:hover .line,
+  .burger:hover::before,
+  .burger:hover::after {
+    background: #e8e8e8;
+  }
+  
+  .burger:active {
+    scale: 0.95;
+  }
+  .box-container {
+    position: absolute;
+    bottom: 60px;
+    display: none;
+    flex-direction: column-reverse;
+    gap: 10px;
+  }
+
+  .box {
+    width: 40px;
+    height: 40px;
+    background: #39883C;
+    border-radius: 10px;
+    box-shadow: 2px 2px #000000;
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  .burger input[type="checkbox"]:checked ~ .box-container {
+    display: flex;
+  }
+
+  .burger input[type="checkbox"]:checked ~ .box-container .box {
+    animation: slideIn 300ms forwards ease;
+  }
+
+  .burger input[type="checkbox"]:checked ~ .box-container .box:nth-child(1) {
+    animation-delay: 100ms;
+  }
+
+  .burger input[type="checkbox"]:checked ~ .box-container .box:nth-child(2) {
+    animation-delay: 200ms;
+  }
+
+  .burger input[type="checkbox"]:checked ~ .box-container .box:nth-child(3) {
+    animation-delay: 300ms;
+  }
+
+  .burger input[type="checkbox"]:checked ~ .box-container .box:nth-child(4) {
+    animation-delay: 400ms;
+  }
+
+  @keyframes animation1 {
+    0% {
+      transform: translateY(8px) rotate(0deg);
+    }
+    50% {
+      transform: translateY(0px) rotate(0deg);
+    }
+    100% {
+      transform: translateY(0px) rotate(45deg);
+    }
+  }
+
+  @keyframes animation2 {
+    0% {
+      transform: translateY(-8px) rotate(0deg);
+    }
+    50% {
+      transform: translateY(0px) rotate(0deg);
+    }
+    100% {
+      transform: translateY(0px) rotate(-45deg);
+    }
+  }
+
+  @keyframes slideIn {
+    0% {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+
+  .keys {
+    position: absolute;
+    left: -30px;
+    bottom: 10px;
+    list-style: none;
+   }
+  .keys img {
+    width: 40px;
+    height: auto;
+    filter: invert(100%) drop-shadow(2px 2px #000000);
+  }
+  
+  .keys li span{  
+    color: #ffffff;
+    text-shadow: 1.5px 1.5px #000000;
+  } 
+
+  .box {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+  }
+  
+  .box img {
+    width: 80%;
+    height: 80%;
+    object-fit: contain;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    transition: opacity 300ms ease-in-out;
+    filter: invert(100%) drop-shadow(2px 2px #000000);
+  }
+  
+  .image.hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+  
+  .image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 1;
+  }
+  .hidden {
+    display: none;
+}
+
+/* Course Boxes */
+.courses-container {
+    position: absolute;
+    overflow-x: auto;
+    padding: 40px;
+    margin-top: 300px;
+    width: 85%;
+    margin-left: auto;
+    margin-right: auto;
+    display: none;
+    justify-content: flex-start;
+    align-items: center;
+    background-color: rgba(255, 255, 255, 0.8); 
+    box-shadow: 0px 6px 15px rgba(0, 0, 0, 0.3);
+}
+
+.courses-wrapper {
+    display: flex;
+    gap: 30px; 
+    white-space: nowrap;
+}
+
+.course-box {
+    width: 220px;
+    height: 220px;
+    background-color: #e0f3db; 
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 15px;
+    font-weight: bold;
+    color: #2e7d32;
+    border: 2px solid #a5d785;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+    margin: 10px;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.course-box:hover {
+    background-color: #3c763d;
+    color: white;
+    box-shadow: 0 0 15px 5px rgba(1, 97, 1, 0.432); 
+    transform: translateY(-5px) rotateY(5deg);
+}
+
+.courses-container::-webkit-scrollbar {
+    height: 10px; 
+}
+
+.courses-container::-webkit-scrollbar-thumb {
+    background-color: #4caf50;
+    border-radius: 10px;
+}
+
+.courses-container::-webkit-scrollbar-thumb:hover {
+    background-color: #388e3c;
+}
+/* Show the container with animation */
+.courses-container.show {
+    display: block;
+    animation: bounceIn 0.6s forwards;
+}
+
+/* Hide the container with animation */
+.courses-container.hide {
+    animation: bounceOut 0.6s forwards;
+    animation-fill-mode: forwards;
+}
+
+/* Bounce in animation */
+@keyframes bounceIn {
+    0% {
+        transform: translateY(-100%);
+    }
+    60% {
+        transform: translateY(30px);
+    }
+    100% {
+        transform: translateY(0);
+    }
+}
+
+/* Bounce out animation */
+@keyframes bounceOut {
+    0% {
+        transform: translateY(0);
+    }
+    40% {
+        transform: translateY(30px);
+    }
+    100% {
+        transform: translateY(-200%);
+    }
+}

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BSIT Course Overview</title>
+    <link rel="stylesheet" href="{% static 'stylesheet/overview.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+
+
+    <header>
+        <div class="header-left">
+            
+            <a href="{% url 'home' %}">
+                <img src="{% static 'src/ctulogo.jpg' %}" alt="BSIT Logo" class="logo">
+            </a>
+            <h1 class="main-title">BSIT Course Overview</h1>
+        </div>
+        
+        <div class="profile-icon" onclick="toggleDropdown()">
+            <i class="fas fa-user-circle"></i>
+            <div id="dropdown-menu" class="dropdown-menu">
+                <a href="{% url 'profile' %}">Profile</a>
+                <a href="{% url 'login' %}" onclick="return confirmLogout()">Logout</a>
+            </div>            
+        </div>
+    </header>
+    
+    
+<br><br>
+    <section id="course-overview" class="section-container">
+        <h2 class="section-title">About the BSIT Program</h2>
+        <br><br>
+        
+       <img src="{% static 'src/itlogo.jpg' %}">
+       <br><br>
+        <p class="section-description">The Bachelor of Science in Information Technology (BS IT) is a four-year degree program that equips students with the basic ability to conceptualize, design and implement software applications. It prepares students to be IT professionals who are able to perform installation, operation, development, maintenance, and administration of computer applications. The goal of the program is to produce information technologists who can assist individuals and organizations in solving problems using information technology techniques and processes. 
+
+        </p>
+        <br>
+        <p class="section-description">Additionally, the program emphasizes hands-on learning through workshops and internships, allowing students to apply their skills in real-world scenarios. The goal is to produce information technologists who can effectively assist individuals and organizations in solving complex problems using advanced information technology techniques and processes, ensuring they are well-prepared for successful careers in the dynamic IT industry.</p>
+    </section>
+<br><br>
+    <h2 class="section-title">Meet Our Faculty</h2>
+    <section id="faculty" class="section-containers">
+       
+        <br>
+        <div class="faculty-list">
+            <div class="faculty-member">
+                <img src="{% static 'src/morris.jpg' %}" alt="Prof. Morris Dayaganon" class="faculty-photo clickable-photo">
+                <h3 class="faculty-name">Prof. Morris C. Dayaganon</h3>
+                <p class="faculty-info">Chairperson of the BSIT.</p>
+            </div>
+            <div class="faculty-member">
+                <img src="{% static 'src/tomol.jpg' %}" alt="Dr. Christine Joy Tomol" class="faculty-photo clickable-photo">
+                <h3 class="faculty-name">Dr. Christine Joy A. Tomol</h3>
+                <p class="faculty-info">Asso. Prof. IV/Dean of Instructor/FEA President</p>
+            </div>
+            <div class="faculty-member">
+                <img src="{% static 'src/melanie.jpg' %}" alt="Dr. Melanie Albarracin" class="faculty-photo clickable-photo">
+                <h3 class="faculty-name"> Dr. Melanie R. Albarracin</h3>
+                <p class="faculty-info">Asso. Prof. V/Director, Student Life</p>
+            </div>
+
+            <div class="faculty-member">
+                <img src="{% static 'src/teo.jpg' %}" alt="Engr. Ryan H. Teo" class="faculty-photo clickable-photo">
+                <h3 class="faculty-name"> Engr. Ryan H. Teo</h3>
+                <p class="faculty-info">Asso. Prof. /Member, BACSs</p>
+            </div>
+            <div class="faculty-member">
+                <img src="{% static 'src/tonix.jpg' %}" alt="Prof. Antonietta T. Albiso" class="faculty-photo clickable-photo">
+                <h3 class="faculty-name"> Prof. Antonietta T. Albiso</h3>
+                <p class="faculty-info">Part-Time Instructor</p>
+            </div>
+            <div class="faculty-member">
+                <img src="{% static 'src/winrich.jpg' %}" alt="Prof. Winrich Abrigana" class="faculty-photo clickable-photo">
+                <h3 class="faculty-name"> Prof. Winrich Abrigana</h3>
+                <p class="faculty-info">Part-Time Instructor</p>
+            </div>
+            <div class="faculty-member">
+                <img src="{% static 'src/janerose.jpg' %}" alt="Prof. Janerose Culanibang" class="faculty-photo clickable-photo">
+                <h3 class="faculty-name"> Prof. Janerose Culanibang</h3>
+                <p class="faculty-info">Part-Time Instructor</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="continue" class="section-containerss clearfix">
+        <a href="{% url 'quizbsit' %}" id="openQuiz" class="quiz-btn">START</a>
+    </section>
+
+    
+    <div id="imageModal" class="modal">
+        <span id="closeModal" class="close">&times;</span>
+        <img class="modal-content" id="modalImage">
+    </div>
+
+    
+    <script src="{% static 'scripts/bsit.js' %}"></script> 
+
+    <script>
+        function toggleDropdown() {
+            const dropdown = document.getElementById("dropdown-menu");
+            dropdown.style.display = (dropdown.style.display === "block") ? "none" : "block";
+        }
+    
+        // Confirmation prompt for logout
+        function confirmLogout() {
+            return confirm("Are you sure you want to logout?");
+        }
+    
+        // Close the dropdown if clicked outside
+        document.addEventListener("click", function(event) {
+            const profileIcon = document.querySelector(".profile-icon");
+            const dropdown = document.getElementById("dropdown-menu");
+    
+            if (!profileIcon.contains(event.target)) {
+                dropdown.style.display = "none";
+            }
+        });
+    </script>
+    
+</body>
+</html>

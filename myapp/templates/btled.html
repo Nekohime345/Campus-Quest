@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        {% load static %}
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>BTLED Course Overview</title>
+        <link rel="stylesheet" href="{% static 'stylesheet/overview.css' %}">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+        <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    </head>
+<body>
+
+    <header>
+        <div class="header-left">
+            <a href="{% url 'home' %}">
+                <img src="{% static 'src/ctulogo.jpg' %}" alt="BSIT Logo" class="logo">
+            </a>
+            <h1 class="main-title">BTLED Course Overview</h1>
+        </div>
+        
+        <div class="profile-icon" onclick="toggleDropdown()">
+            <i class="fas fa-user-circle"></i>
+            <div id="dropdown-menu" class="dropdown-menu">
+                <a href="{% url 'profile' %}">Profile</a>
+                <a href="{% url 'login' %}" onclick="return confirmLogout()">Logout</a>
+            </div>          
+        </div>
+    </header>
+    
+    
+    
+<br><br>
+    <section id="course-overview" class="section-container">
+        <h2 class="section-title">About the BTLED Program</h2>
+        <br><br>
+        
+        <img src="{% static 'src/educlogo.jpg' %}">
+       <br><br>
+        <p class="section-description">Bachelor of Technology and Livelihood Education (BTLED) is an undergraduate program that aims to develop future educators who specialize in teaching technical and vocational skills. This degree equips students with knowledge and practical skills in various areas like industrial arts, home economics, and information and communication technology (ICT). BTLED graduates are trained to provide students with foundational skills that are relevant in various industries, focusing on practical, hands-on learning experiences that prepare students for real-world applications. The curriculum also emphasizes effective teaching methods, lesson planning, and classroom management, enabling BTLED graduates to become skilled educators in the technical-vocational track.
+       <br><br>
+       In addition to technical expertise, the BTLED program emphasizes values such as responsibility, creativity, and critical thinking. These qualities are essential for fostering a learning environment where students can grow both academically and personally. BTLED graduates often become teachers in secondary schools, but they may also work in vocational institutions or pursue careers in training and development within industries. The program aligns with national goals of providing quality education in technology and livelihood, ensuring that students acquire essential life skills and practical knowledge for their future careers.
+
+        </p>
+        <br>
+
+    
+    </section>
+<br><br>
+    <h2 class="section-title">Meet Our Faculty</h2>
+    <section id="faculty" class="section-containers">
+       
+        <br>
+        <div class="faculty-list">
+            <div class="faculty-member">
+                <img src="{% static 'src/boy.jpg' %}" alt="Venus Baldea " class="faculty-photo clickable-photo">
+                <h3 class="faculty-name">Venus Baldea</h3>
+                <p class="faculty-info">BTLED Program Chairperson </p>
+            </div>
+            <div class="faculty-member">
+                <img src="{% static 'src/boy.jpg' %}" alt="Dr. Fitzgerald C. Kintanar " class="faculty-photo clickable-photo">
+                <h3 class="faculty-name">Dr. Fitzgerald C. Kintanar </h3>
+                <p class="faculty-info">Asso. Prof II / Director, Alumni Affiar</p>
+            </div>
+            <div class="faculty-member">
+                <img src="{% static 'src/boy.jpg' %}" alt="Dr. Jima Bejagan" class="faculty-photo clickable-photo">
+                <h3 class="faculty-name">Dr. Jima Bejagan</h3>
+                <p class="faculty-info">. Asso. Prof. V/GAD Coor., BTLED Department </p>
+            </div>
+
+            <div class="faculty-member">
+                <img src="{% static 'src/boy.jpg' %}" alt="Prof. Rachelle Lopez " class="faculty-photo clickable-photo">
+                <h3 class="faculty-name">Prof. Rachelle Lopez </h3>
+                <p class="faculty-info">Asso. Prof. 1/Cultural Affairs, COED Coor., COEd </p>
+            </div>
+            <div class="faculty-member">
+                <img src="{% static 'src/boy.jpg' %}" alt="Prof. Mildred Martinez " class="faculty-photo clickable-photo">
+                <h3 class="faculty-name">Prof. Mildred Martinez </h3>
+                <p class="faculty-info">Asso. Prof. II/Extension Coor., COED </p>
+            </div>
+            <div class="faculty-member">
+                <img src="{% static 'src/boy.jpg' %}" alt="Dr. Lemuel Velasco" class="faculty-photo clickable-photo">
+                <h3 class="faculty-name">Dr. Lemuel Velasco</h3>
+                <p class="faculty-info"> Asso. Prof. V / Director, NSTP / Member, BAC </p>
+            </div>
+            
+        </div>
+    </section>
+
+    <section id="continue" class="section-containerss clearfix">
+        <a href="{% url 'quiz-btled' %}" id="openQuiz" class="quiz-btn">START</a>
+    </section>
+
+    
+    <div id="imageModal" class="modal">
+        <span id="closeModal" class="close">&times;</span>
+        <img class="modal-content" id="modalImage">
+    </div>
+
+    
+    <script src="{% static 'scripts/bsit.js' %}"></script> 
+    <script>
+        function toggleDropdown() {
+            const dropdown = document.getElementById("dropdown-menu");
+            dropdown.style.display = (dropdown.style.display === "block") ? "none" : "block";
+        }
+    
+        // Confirmation prompt for logout
+        function confirmLogout() {
+            return confirm("Are you sure you want to logout?");
+        }
+    
+        // Close the dropdown if clicked outside
+        document.addEventListener("click", function(event) {
+            const profileIcon = document.querySelector(".profile-icon");
+            const dropdown = document.getElementById("dropdown-menu");
+    
+            if (!profileIcon.contains(event.target)) {
+                dropdown.style.display = "none";
+            }
+        });
+    </script>
+    
+</body>
+</html>

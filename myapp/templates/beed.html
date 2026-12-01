@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        {% load static %}
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>BEED Course Overview</title>
+        <link rel="stylesheet" href="{% static 'stylesheet/overview.css' %}">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+        <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    </head>
+<body>
+
+    <header>
+        <div class="header-left">
+            <a href="{% url 'home' %}">
+                <img src="{% static 'src/ctulogo.jpg' %}" alt="BSIT Logo" class="logo">
+            </a>
+            <h1 class="main-title">BEED Course Overview</h1>
+        </div>
+        
+        <div class="profile-icon" onclick="toggleDropdown()">
+            <i class="fas fa-user-circle"></i>
+            <div id="dropdown-menu" class="dropdown-menu">
+                <a href="{% url 'profile' %}">Profile</a>
+                <a href="{% url 'login' %}" onclick="return confirmLogout()">Logout</a>
+            </div>            
+        </div>
+    </header>
+    
+    
+    
+<br><br>
+    <section id="course-overview" class="section-container">
+        <h2 class="section-title">About the BEED Program</h2>
+        <br><br>
+        
+        <img src="{% static 'src/educlogo.jpg' %}">
+       <br><br>
+        <p class="section-description">The Bachelor of Elementary Education (BEED) is a four-year undergraduate program designed to equip students with the knowledge, skills, and competencies needed to teach at the elementary school level. This program typically includes courses in child development, teaching strategies, educational psychology, and instructional materials development, all of which are essential for effective classroom management and instruction. Students also engage in specialized training to handle core subjects, such as language, mathematics, science, and social studies, ensuring a well-rounded foundation in both content and pedagogy.
+       <br><br>
+       Moreover, BEED students undergo practical training through teaching internships, allowing them to gain real-world experience in classroom settings. This hands-on component not only builds confidence but also prepares future educators to address diverse learning needs among young learners. BEED graduates are highly valued for their dedication to shaping the formative years of children, preparing them for lifelong learning and growth. With a BEED degree, graduates can pursue careers as elementary teachers, special education instructors, or curriculum developers, contributing significantly to the educational foundation of the next generation.
+
+        </p>
+        <br>
+        
+        
+    </section>
+<br><br>
+    <h2 class="section-title">Meet Our Faculty</h2>
+    <section id="faculty" class="section-containers">
+       
+        <br>
+        <div class="faculty-list">
+            <div class="faculty-member">
+                <img src="{% static 'src/boy.jpg' %}" alt="Dr. Viviana C. Genabe " class="faculty-photo clickable-photo">
+                <h3 class="faculty-name">Dr. Viviana C. Genabe  </h3>
+                <p class="faculty-info">BEED Program Chairperson </p>
+            </div>
+            <div class="faculty-member">
+                <img src="{% static 'src/boy.jpg' %}" alt="Dr. Jorelyn P. Concepcion " class="faculty-photo clickable-photo">
+                <h3 class="faculty-name">Dr. Jorelyn P. Concepcion </h3>
+                <p class="faculty-info">Asso. Prof. V/Project Director, Hinablon sa Cebu / Dean, COED</p>
+            </div>
+            <div class="faculty-member">
+                <img src="{% static 'src/boy.jpg' %}" alt="Dr. Lynnette Matea Camello " class="faculty-photo clickable-photo">
+                <h3 class="faculty-name">Dr.Lynnette Matea Camello </h3>
+                <p class="faculty-info">Professor II</p>
+            </div>
+
+            <div class="faculty-member">
+                <img src="{% static 'src/boy.jpg' %}" alt="Dr. Teresita Cleopolda Sarile " class="faculty-photo clickable-photo">
+                <h3 class="faculty-name">Dr. Teresita Cleopolda Sarile </h3>
+                <p class="faculty-info"> Professor III/Director, Campus Extension Services</p>
+            </div>
+            <div class="faculty-member">
+                <img src="{% static 'src/boy.jpg' %}" alt="Dr. Suzette T. Elladora " class="faculty-photo clickable-photo">
+                <h3 class="faculty-name">Dr. Suzette T. Elladora </h3>
+                <p class="faculty-info">Asso. Prof. V/Chair, Ph. D. Dept.-Graduate Studies </p>
+            </div>
+            <div class="faculty-member">
+                <img src="{% static 'src/boy.jpg' %}" alt="Prof. Jerome L. Abregana " class="faculty-photo clickable-photo">
+                <h3 class="faculty-name">Prof. Jerome L. Abregana </h3>
+                <p class="faculty-info"> Instructor</p>
+            </div>
+            <div class="faculty-member">
+                <img src="{% static 'src/boy.jpg' %}" alt="Prof. Marivel Glinogo-Cañete " class="faculty-photo clickable-photo">
+                <h3 class="faculty-name">Prof. Marivel Glinogo-Cañete</h3>
+                <p class="faculty-info">Instructor III/GAD & Extension Coor., BEED/Adviser, UNEC</p>
+            </div>
+           
+        </div>
+    </section>
+
+    <section id="continue" class="section-containerss clearfix">
+        <a href="{% url 'quiz-beed' %}" id="openQuiz" class="quiz-btn">START</a>
+    </section>
+
+    
+    <div id="imageModal" class="modal">
+        <span id="closeModal" class="close">&times;</span>
+        <img class="modal-content" id="modalImage">
+    </div>
+
+    
+    <script src="{% static 'scripts/bsit.js' %}"></script> 
+    <script>
+        function toggleDropdown() {
+            const dropdown = document.getElementById("dropdown-menu");
+            dropdown.style.display = (dropdown.style.display === "block") ? "none" : "block";
+        }
+    
+        // Confirmation prompt for logout
+        function confirmLogout() {
+            return confirm("Are you sure you want to logout?");
+        }
+    
+        // Close the dropdown if clicked outside
+        document.addEventListener("click", function(event) {
+            const profileIcon = document.querySelector(".profile-icon");
+            const dropdown = document.getElementById("dropdown-menu");
+    
+            if (!profileIcon.contains(event.target)) {
+                dropdown.style.display = "none";
+            }
+        });
+    </script>
+    
+</body>
+</html>

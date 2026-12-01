@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        {% load static %}
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>BSES Course Overview</title>
+        <link rel="stylesheet" href="{% static 'stylesheet/overview.css' %}">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+        <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    </head>
+<body>
+
+    <header>
+        <div class="header-left">
+            <a href="{% url 'home' %}">
+                <img src="{% static 'src/ctulogo.jpg' %}" alt="BSIT Logo" class="logo">
+            </a>
+            <h1 class="main-title">BSES Course Overview</h1>
+        </div>
+       
+        <div class="profile-icon" onclick="toggleDropdown()">
+            <i class="fas fa-user-circle"></i>
+            <div id="dropdown-menu" class="dropdown-menu">
+                <a href="{% url 'profile' %}">Profile</a>
+                <a href="{% url 'login' %}" onclick="return confirmLogout()">Logout</a>
+            </div>          
+        </div>
+    </header>
+    
+    <br>
+    <section id="course-overview" class="section-container">
+        <h2 class="section-title">About the BSES Program</h2>
+        <br>
+        
+        <img src="{% static 'src/logoAgri.png' %}">
+       <br><br>
+        <p class="section-description">
+            
+The Bachelor of Science in Environmental Science (BSES) at CTU Argao is designed to prepare students for addressing environmental challenges through a multidisciplinary approach. The program focuses on environmental conservation, sustainable development, pollution control, and natural resource management. 
+<br><br>
+Students gain knowledge in ecological systems, environmental policies, and scientific research methods, equipping them to create solutions for environmental issues and promote sustainable practices. Graduates are well-suited for careers in environmental management, policy-making, and conservation.  
+            
+        </p>
+        
+    </section>
+<br><br>
+    <h2 class="section-title">Meet Our Faculty</h2>
+    <section id="faculty" class="section-containers">
+       
+        <br>
+        <div class="faculty-list">
+            <div class="faculty-member">
+                <img src="{% static 'src/boy.jpg' %}" alt="Prof. Estrella S. Quindala" class="faculty-photo clickable-photo">
+                <h3 class="faculty-name">Prof. Estrella S. Quindala</h3>
+                <p class="faculty-info">Chairperson of the BIT-Major in Garments.</p>
+            </div>
+            <div class="faculty-member">
+                <img src="{% static 'src/boy.jpg' %}" alt="Prof. Mariel H. Remo" class="faculty-photo clickable-photo">
+                <h3 class="faculty-name">Prof. Mariel H. Remo</h3>
+                <p class="faculty-info">Instructor</p>
+            </div>
+          
+            
+           
+        </div>
+    </section>
+
+    <section id="continue" class="section-containerss clearfix">
+        <a href="{% url 'quiz-bses' %}" id="openQuiz" class="quiz-btn">START</a>
+    </section>
+
+    
+    <div id="imageModal" class="modal">
+        <span id="closeModal" class="close">&times;</span>
+        <img class="modal-content" id="modalImage">
+    </div>
+
+    
+    <script src="{% static 'scripts/bsit.js' %}"></script> 
+    <script>
+        function toggleDropdown() {
+            const dropdown = document.getElementById("dropdown-menu");
+            dropdown.style.display = (dropdown.style.display === "block") ? "none" : "block";
+        }
+    
+        // Confirmation prompt for logout
+        function confirmLogout() {
+            return confirm("Are you sure you want to logout?");
+        }
+    
+        // Close the dropdown if clicked outside
+        document.addEventListener("click", function(event) {
+            const profileIcon = document.querySelector(".profile-icon");
+            const dropdown = document.getElementById("dropdown-menu");
+    
+            if (!profileIcon.contains(event.target)) {
+                dropdown.style.display = "none";
+            }
+        });
+    </script>
+    
+</body>
+</html>

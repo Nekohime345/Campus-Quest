@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        {% load static %}
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>BSA Course Overview</title>
+        <link rel="stylesheet" href="{% static 'stylesheet/overview.css' %}">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+        <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    </head>
+<body>
+
+    <header>
+        <div class="header-left">
+            <a href="{% url 'home' %}">
+                <img src="{% static 'src/ctulogo.jpg' %}" alt="BSIT Logo" class="logo">
+            </a>
+            <h1 class="main-title">BSA Course Overview</h1>
+        </div>
+        
+        <div class="profile-icon" onclick="toggleDropdown()">
+            <i class="fas fa-user-circle"></i>
+            <div id="dropdown-menu" class="dropdown-menu">
+                <a href="{% url 'profile' %}">Profile</a>
+                <a href="{% url 'login' %}" onclick="return confirmLogout()">Logout</a>
+            </div>            
+        </div>
+    </header>
+    
+    
+<br><br>
+    <section id="course-overview" class="section-container">
+        <h2 class="section-title">About the BSA Program</h2>
+        <br><br>
+        
+        <img src="{% static 'src/logoAgri.png' %}">
+       <br><br>
+        <p class="section-description"> The Bachelor of Science in Agriculture (BSA) is a degree program focused on agricultural science and technology, combining knowledge of biology, chemistry, economics, and environmental science. This program prepares students to understand and address agricultural challenges such as sustainable farming, food security, and environmental management. 
+        
+        </p>
+        <br>
+        <p class="section-description">>Key topics in the BSA program include: <br>
+
+            Crop Science – the study of crop production, genetics, and breeding. <br>
+            Animal Science – covering livestock management, animal nutrition, and genetics. <br>
+            Soil Science – understanding soil composition, fertility, and conservation. <br>
+            Agricultural Economics – focusing on farm management, agricultural policies, and market trends. <br>
+            Environmental Science – addressing sustainable farming practices, environmental impact, and conservation.</p>
+    </section>
+<br><br>
+    <h2 class="section-title">Meet Our Faculty</h2>
+    <section id="faculty" class="section-containers">
+        <br>
+        <div class="faculty-list">
+            <div class="faculty-member">
+                <img src="{% static 'src/Nuevo.png' %}" alt="Ritche U. Nuevo" class="faculty-photo clickable-photo">
+                <h3 class="faculty-name">Ritche U. Nuevo</h3>
+                <p class="faculty-info">Asso. Prof. V / Chair, Agriculture Department / Chair, Campus DRRM </p>
+            </div>
+            <div class="faculty-member">
+                <img src="{% static 'src/agbay.png' %}" alt="Eva A. Agbay" class="faculty-photo clickable-photo">
+                <h3 class="faculty-name">Eva A. Agbay</h3>
+                <p class="faculty-info">Asso. Prof. V / Campus GAD Coordinator </p>
+            </div>
+            <div class="faculty-member">
+                <img src="{% static 'src/baoy.png' %}" alt="Raynilda R. Baoy" class="faculty-photo clickable-photo">
+                <h3 class="faculty-name">Raynilda R. Baoy</h3>
+                <p class="faculty-info">Asso. Prof. V / Chair, Production & IGP</p>
+            </div>
+
+            <div class="faculty-member">
+                <img src="{% static 'src/rene.png' %}" alt="Rene Jane A. Sarapida" class="faculty-photo clickable-photo">
+                <h3 class="faculty-name">Rene Jane A. Sarapida</h3>
+                <p class="faculty-info"> Asst. Prof I / UREA / Research Coor., Agriculture Department </p>
+            </div>
+            <div class="faculty-member">
+                <img src="{% static 'src/gallardo.png' %}" alt="Prof.Janien M. Gallardo" class="faculty-photo clickable-photo">
+                <h3 class="faculty-name">Janien M. Gallardo</h3>
+                <p class="faculty-info">Instructor I / Extension Coor., Agricultural Department </p>
+            </div>
+            <div class="faculty-member">
+                <img src="{% static 'src/jazz.png' %}" alt="Jazzel Jane M. Panerio" class="faculty-photo clickable-photo">
+                <h3 class="faculty-name">Jazzel Jane M. Panerio</h3>
+                <p class="faculty-info">Instructor III / Laboratories in-Charge, Agriculture Department </p>
+            </div>
+            <div class="faculty-member">
+                <img src="{% static 'src/guia.png' %}" alt="Ruby Grace G. Guia" class="faculty-photo clickable-photo">
+                <h3 class="faculty-name">Ruby Grace G. Guia</h3>
+                <p class="faculty-info">Asst. Prof. I / Chair, ASEAN integration / Chair, IAI </p>
+            </div>
+            <div class="faculty-member">
+                <img src="{% static 'src/jenny.png' %}" alt="Jenny D. Trazona" class="faculty-photo clickable-photo">
+                <h3 class="faculty-name">Jenny D. Trazona</h3>
+                <p class="faculty-info">Asst. Prof. I /Project in-Charge, Livestock Project  </p>
+            </div>
+            <div class="faculty-member">
+                <img src="{% static 'src/jannu.png' %}" alt="Jannu Gueseppe C. Clemena" class="faculty-photo clickable-photo">
+                <h3 class="faculty-name">Jannu Gueseppe C. Clemena</h3>
+                <p class="faculty-info"> Instructor I / OJT Coordinator, Agriculture Department </p>
+            </div>
+            <div class="faculty-member">
+                <img src="{% static 'src/nina.png' %}" alt="Nina Joy B. Quisimundo" class="faculty-photo clickable-photo">
+                <h3 class="faculty-name">Nina Joy B. Quisimundo</h3>
+                <p class="faculty-info">Administrative Staff </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="continue" class="section-containerss clearfix">
+        <a href="{% url 'quiz-bsa' %}" id="openQuiz" class="quiz-btn">START</a>
+    </section>
+
+    
+    <div id="imageModal" class="modal">
+        <span id="closeModal" class="close">&times;</span>
+        <img class="modal-content" id="modalImage">
+    </div>
+
+    
+    <script src="{% static 'scripts/bsit.js' %}"></script> 
+
+    <script>
+        function toggleDropdown() {
+            const dropdown = document.getElementById("dropdown-menu");
+            dropdown.style.display = (dropdown.style.display === "block") ? "none" : "block";
+        }
+    
+        // Confirmation prompt for logout
+        function confirmLogout() {
+            return confirm("Are you sure you want to logout?");
+        }
+    
+        // Close the dropdown if clicked outside
+        document.addEventListener("click", function(event) {
+            const profileIcon = document.querySelector(".profile-icon");
+            const dropdown = document.getElementById("dropdown-menu");
+    
+            if (!profileIcon.contains(event.target)) {
+                dropdown.style.display = "none";
+            }
+        });
+    </script>
+    
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up</title>
+    <link rel="stylesheet" href="{% static 'stylesheet/styles.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background">
+        <video autoplay muted loop class="bg-video">
+            <source src="{% static 'src/background.mp4' %}" type="video/mp4">
+        </video>
+        <div class="content">
+            <div class="login-container">
+                <form method="POST" action="{% url 'signup' %}" id="signup-form">
+                    {% csrf_token %}
+                    <h2 style="font-family: 'Press Start 2P', cursive;">Signup</h2>
+
+                    <div class="input-row">
+                        <input type="text" name="first_name" placeholder="First Name" class="login-input" required>
+                        <input type="text" name="last_name" placeholder="Last Name" class="login-input" required>
+                    </div>
+                    <div class="input-row">
+                        <input type="text" name="middle_name" placeholder="Middle Name" class="login-input">
+                        <input type="tel" name="phone_number" placeholder="Phone Number" class="login-input" required>
+                    </div>
+                    <input type="email" name="email" placeholder="Email" class="login-input" required>
+                    <input type="text" name="username" placeholder="Username" class="login-input" required>
+                    <input type="password" name="password" placeholder="Password" class="login-input" required>
+                    <input type="password" name="confirm_password" placeholder="Confirm Password" class="login-input" required>
+
+                    {% if messages %}
+                        <div style="font-family: 'Press Start 2P', cursive; font-size: 9px; color:red;">
+                            {% for message in messages %}
+                                <p>{{ message }}</p>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+
+                    <button type="submit" class="login-button" style="font-family: 'Press Start 2P', cursive;">Sign Up</button>
+
+                    <p style="color: black; font-family: 'Press Start 2P', cursive; font-size: 9px;">
+                        Already have an account? 
+                        <a href="{% url 'login' %}" class="link">Log In</a> 
+                    </p>
+                </form>                
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        {% load static %}
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>BIT Automotive Course Overview</title>
+        <link rel="stylesheet" href="{% static 'stylesheet/overview.css' %}">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+        <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    </head>
+<body>
+<body>
+
+    <header>
+        <div class="header-left">
+            <a href="{% url 'home' %}">
+                <img src="{% static 'src/ctulogo.jpg' %}" alt="BSIT Logo" class="logo">
+            </a>
+            <h1 class="main-title">BIT-Automotive Course Overview</h1>
+        </div>
+        
+        <div class="profile-icon" onclick="toggleDropdown()">
+            <i class="fas fa-user-circle"></i>
+            <div id="dropdown-menu" class="dropdown-menu">
+                <a href="{% url 'profile' %}">Profile</a>
+                <a href="{% url 'login' %}" onclick="return confirmLogout()">Logout</a>
+            </div>            
+        </div>
+    </header>
+    
+    
+    
+    <br>
+    <section id="course-overview" class="section-container">
+        <h2 class="section-title">About the BIT-Major in Automotive Program</h2>
+        <br>
+        <br>
+        <img src="{% static 'src/bitlogo.jpg' %}">
+       <br><br>
+        <p class="section-description">The Bachelor of Industrial Technology (BIT) major in Automotive at Cebu Technological University (CTU) Argao is designed to equip students with the skills and knowledge needed for careers in the automotive industry. Through a blend of theoretical courses and practical training, students gain expertise in areas like vehicle maintenance, engine mechanics, electrical systems, drivetrain components, and diagnostic techniques. The program emphasizes hands-on learning, ensuring students are prepared to handle real-world automotive challenges by working with tools and equipment they’ll encounter on the job.
+            <br><br>
+            Beyond technical skills, the curriculum also covers automotive electronics, safety standards, and emerging automotive technologies to keep students up-to-date with industry advancements. Graduates of the program are well-prepared for roles such as automotive technicians, service advisors, and automotive engineers. This major not only offers a pathway into the workforce but also builds a foundation for continued learning in the rapidly evolving field of automotive technology, addressing the industry's growing demand for skilled and adaptable professionals.
+
+
+        </p>
+        
+    </section>
+<br><br>
+    <h2 class="section-title">Meet Our Faculty</h2>
+    <section id="faculty" class="section-containers">
+       
+        <br>
+        <div class="faculty-list">
+            <div class="faculty-member">
+                <img src="{% static 'src/boy.jpg' %}" alt="Prof. Clifford John B. Orquia" class="faculty-photo clickable-photo">
+                <h3 class="faculty-name">Prof. Clifford John B. Orquia</h3>
+                <p class="faculty-info">Chairperson of the BIT-Major in Automative.</p>
+            </div>
+            <div class="faculty-member">
+                <img src="{% static 'src/boy.jpg' %}" alt="Prof. Cyril Paclipan" class="faculty-photo clickable-photo">
+                <h3 class="faculty-name"> Prof. Cyril Paclipan</h3>
+                <p class="faculty-info">Instructor</p>
+            </div>
+
+            <div class="faculty-member">
+                <img src="{% static 'src/boy.jpg' %}" alt="Prof. Jan Rey R. Rizon" class="faculty-photo clickable-photo">
+                <h3 class="faculty-name"> Prof. Jan Rey R. Rizon</h3>
+                <p class="faculty-info">Instructor</p>
+            </div>
+           
+           
+        </div>
+    </section>
+
+    <section id="continue" class="section-containerss clearfix">
+        <a href="{% url 'quizbit-automotive' %}" id="openQuiz" class="quiz-btn">START</a>
+    </section>
+
+    
+    <div id="imageModal" class="modal">
+        <span id="closeModal" class="close">&times;</span>
+        <img class="modal-content" id="modalImage">
+    </div>
+
+    
+    <script src="{% static 'scripts/bsit.js' %}"></script> 
+    <script>
+        function toggleDropdown() {
+            const dropdown = document.getElementById("dropdown-menu");
+            dropdown.style.display = (dropdown.style.display === "block") ? "none" : "block";
+        }
+    
+        // Confirmation prompt for logout
+        function confirmLogout() {
+            return confirm("Are you sure you want to logout?");
+        }
+    
+        // Close the dropdown if clicked outside
+        document.addEventListener("click", function(event) {
+            const profileIcon = document.querySelector(".profile-icon");
+            const dropdown = document.getElementById("dropdown-menu");
+    
+            if (!profileIcon.contains(event.target)) {
+                dropdown.style.display = "none";
+            }
+        });
+    </script>
+    
+</body>
+</html>

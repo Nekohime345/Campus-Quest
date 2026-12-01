@@ -1,0 +1,113 @@
+html, body {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+.background {
+    position: relative;
+    height: 100vh; 
+    width: 100vw; 
+    overflow: hidden; 
+}
+
+.bg-video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    z-index: 0; 
+    transform: translate(-50%, -50%); 
+}
+
+.content {
+    color: white; 
+    text-align: center;
+    padding: 20px;
+    position: relative;
+    z-index: 1;
+    height: 100%; 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+}
+
+.login-container {
+    background-color: white; 
+    border: 5px solid #E3242B; 
+    padding: 20px;
+    border-radius: 10px; 
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    width: 300px; 
+}
+
+.login-container h2 {
+    color: black; 
+    margin-bottom: 15px;
+}
+
+.input-row {
+    display: flex;
+    justify-content: space-between;
+}
+
+.input-row .login-input {
+    width: 48%; 
+}
+
+.login-input {
+    width: 100%; 
+    padding: 10px;
+    margin: 10px 0;
+    border: 2px solid black; 
+    border-radius: 5px;
+    box-sizing: border-box;
+    font-family: 'Press Start 2P', cursive;
+}
+
+.login-button {
+    width: 100%; 
+    padding: 10px;
+    background-color: red; 
+    color: white; 
+    border: none; 
+    border-radius: 5px; 
+    cursor: pointer; 
+}
+
+.login-button:hover {
+    background-color: darkred; 
+}
+
+.link {
+    color: red;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+::placeholder {
+    font-size: 10px; 
+    font-family: 'Press Start 2P', cursive; 
+    color: #666; 
+}
+
+input::-webkit-input-placeholder {
+    font-size: 10px;
+}
+
+input::-moz-placeholder {
+    font-size: 10px;
+}
+
+input:-ms-input-placeholder {
+    font-size: 10px;
+}
+
+input:-moz-placeholder {
+    font-size: 10px;
+}

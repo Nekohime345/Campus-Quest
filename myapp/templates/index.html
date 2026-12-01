@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'stylesheet/index.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <title>Campus Quest</title>
+</head>
+<body>
+    <canvas class="webgl"></canvas>
+    <div>
+        <ul class="keys">
+            <li><img src="{% static 'src/scroll.png'%}" alt="scroll"><span>Zoom</span> </li>
+            <li class="right-click-icon"><img src="{% static 'src/right_click.png'%}" alt="right" ><span>Pan Camera</span></li>
+            <li><img src="{% static 'src/left_click.png'%}" alt="left"><span>Rotate Camera</span> </li>
+            <li><img src="{% static 'src/w_key.png'%}" alt="W"><span>Forward</span></li>
+            <li><img src="{% static 'src/a_key.png'%}" alt="A"><img src="{% static 'src/d_key.png' %}" alt="D"><span>Left and Right</span></li>
+            <li><img src="{% static 'src/s_key.png'%}" alt="S"><span>Reverse</span> </li>
+            <li></li>
+        </ul>
+    </div>
+
+    <div class="courses-container">
+        <div class="courses-wrapper">
+           
+            <a href="{% url 'overviewbsit' %}" class="course-link">
+                <div class="course-box">BSIT</div>
+            </a>
+            <a href="{% url 'bit-drafting' %}" class="course-link">
+                <div class="course-box">BIT- Drafting</div>
+            </a>
+            <a href="{% url 'bit-garments' %}" class="course-link">
+                <div class="course-box">BIT- Garments</div>
+            </a>
+            <a href="{% url 'bit-computer' %}" class="course-link">
+                <div class="course-box">BIT- <br>Computer <br>Technology</div>
+            </a>
+            <a href="{% url 'bit-automotive' %}" class="course-link">
+                <div class="course-box">BIT- <br>Automotive</div>
+            </a>
+            <a href="{% url 'bit-electronics' %}" class="course-link">
+                <div class="course-box">BIT- <br>Electronics</div>
+            </a>
+            <a href="{% url 'bsie' %}" class="course-link">
+                <div class="course-box">BSIE</div>
+            </a>
+            <a href="{% url 'btled' %}" class="course-link">
+                <div class="course-box">BTLED</div>
+            </a>
+            <a href="{% url 'bsed' %}" class="course-link">
+                <div class="course-box">BSED MATH</div>
+            </a>
+            <a href="{% url 'beed' %}" class="course-link">
+                <div class="course-box">BEED</div>
+            </a>
+            <a href="{% url 'bael' %}" class="course-link">
+                <div class="course-box">BAEL</div>
+            </a>
+            <a href="{% url 'balit' %}" class="course-link">
+                <div class="course-box">BALIT</div>
+            </a>
+            <a href="{% url 'bsp' %}" class="course-link">
+                <div class="course-box">BSP</div>
+            </a>
+            <a href="{% url 'bsa' %}" class="course-link">
+                <div class="course-box">BSA</div>
+            </a>
+            <a href="{% url 'bsf' %}" class="course-link">
+                <div class="course-box">BSF</div>
+            </a>
+            <a href="{% url 'bses' %}" class="course-link">
+                <div class="course-box">BSES</div>
+            </a>
+            <a href="{% url 'bstm' %}" class="course-link">
+                <div class="course-box">BSTM</div>
+            </a>
+            <a href="{% url 'bshm' %}" class="course-link">
+                <div class="course-box">BSHM</div>
+            </a>
+        </div>
+    </div>
+
+
+
+    <div class="header-container">
+        <a href="#" class="home-link">
+            <img src="{% static 'src/logo1.png' %}" alt="Back to Overview" class="back-image">
+        </a>
+        <h1 class="quiz-title">
+            <span class="campus-text">Campus</span> 
+            <span class="quest-text">Quest</span>
+        </h1>
+        
+        <div class="profile-icon" onclick="toggleDropdown()">
+            <i class="fas fa-user-circle"></i>
+            <div id="dropdown-menu" class="dropdown-menu">
+                <a href="{% url 'profile' %}">Profile</a>
+                <a href="{% url 'logout' %}" onclick="return confirmLogout()">Logout</a>
+            </div>            
+        </div>
+    </div>
+
+    <div class="burger-icon">
+    <label class="burger" for="burger">
+    <input class="line" type="checkbox" id="burger" />
+        <div class="box-container">
+            <div class="box" onclick="toggleImage(this)" title="Map Overview">
+                <img src="{% static 'src/map.png'%}" alt="Map" class="image map" />
+                <img src="{% static 'src/car.png'%}" alt="Car" class="image car hidden" />
+            </div>
+            <div class="box" onclick="toggleImage(this)" title="Free Roam">
+                <img src="{% static 'src/camera.png'%}" alt="Camera" class="camera" />
+                <img src="{% static 'src/camera-active.png'%}" alt="Camera Active" class="camera-active hidden" />
+            </div>
+            <div class="box" onclick="toggleImage(this)" title="Menu">
+                <img src="{% static 'src/menu-active.png'%}" alt="Menu" class="menu" />
+                <img src="{% static 'src/menu.png'%}" alt="Menu Active" class="menu-active hidden" />
+            </div>
+        </div>
+    </label>
+    </div>
+
+
+    <script src="{% static 'scripts/map.js'%}" type="module"></script>
+    <script>
+        function toggleDropdown() {
+            const dropdown = document.getElementById("dropdown-menu");
+            dropdown.style.display = (dropdown.style.display === "block") ? "none" : "block";
+        }
+    
+        // Confirmation prompt for logout
+        function confirmLogout() {
+            return confirm("Are you sure you want to logout?");
+        }
+    
+        // Close the dropdown if clicked outside
+        document.addEventListener("click", function(event) {
+            const profileIcon = document.querySelector(".profile-icon");
+            const dropdown = document.getElementById("dropdown-menu");
+    
+            if (!profileIcon.contains(event.target)) {
+                dropdown.style.display = "none";
+            }
+        });
+    </script>
+</body>
+</html>

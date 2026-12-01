@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ranking</title>
+    <link rel="stylesheet" href="{% static 'stylesheet/rank.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+    <video autoplay muted loop id="background-video">
+        <source src="{% static 'src/bgvideo1.mp4' %}" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+
+    <div class="header-container">
+        <a href="{% url 'home' %}" class="home-link">
+            <img src="{% static 'src/logo1.png' %}" alt="Back to Overview" class="back-image">
+        </a>
+        <h1 class="quiz-title">
+            <span class="campus-text">Campus</span>
+            <span class="quest-text">Quest</span>
+        </h1>
+        <div class="profile-icon" onclick="toggleDropdown()">
+            <i class="fas fa-user-circle"></i>
+            <div id="dropdown-menu" class="dropdown-menu">
+                <a href="{% url 'profile' %}">Profile</a>
+                <a href="{% url 'logout' %}" onclick="return confirmLogout()">Logout</a>
+            </div>            
+        </div>
+    </div>
+
+    <!-- Ranking Section -->
+    <br>
+    <div class="rank-container">
+        <h2 class="rank-heading">Rankings for {{ quiz_name }} Quiz</h2>
+
+        <!-- Dropdown for selecting the program -->
+        <form method="GET" class="dropdown-form">
+            <select name="program" onchange="this.form.submit()" class="program-select">
+                <option value="BSIT" {% if quiz_name == 'BSIT' %}selected{% endif %}>Bachelor of Science In Information Technology</option>
+                <option value="BIT-A" {% if quiz_name == 'BIT-A' %}selected{% endif %}>Bachelor of Industrial Technology - Automotive Technology</option>
+                <option value="BIT-G" {% if quiz_name == 'BIT-G' %}selected{% endif %}>Bachelor of Industrial Technology - Garment Technology</option>
+                <option value="BIT-D" {% if quiz_name == 'BIT-D' %}selected{% endif %}>Bachelor of Industrial Technology - Drafting Technology</option>
+                <option value="BIT-E" {% if quiz_name == 'BIT-E' %}selected{% endif %}>Bachelor of Industrial Technology - Electronics Technology</option>
+                <option value="BIT-C" {% if quiz_name == 'BIT-C' %}selected{% endif %}>Bachelor of Industrial Technology - Computer Technology</option>
+                <option value="BSIE" {% if quiz_name == 'BSIE' %}selected{% endif %}>Bachelor of Science In Industrial Engineering</option>
+                <option value="BALIT" {% if quiz_name == 'BALIT' %}selected{% endif %}>Bachelor of Arts in Literature</option>
+                <option value="BAEL" {% if quiz_name == 'BAEL' %}selected{% endif %}>Bachelor of Arts in English Language</option>
+                <option value="BSP" {% if quiz_name == 'BSP' %}selected{% endif %}>Bachelor of Science In Psychology</option>
+                <option value="BEED" {% if quiz_name == 'BEED' %}selected{% endif %}>Bachelor of Elementary Education</option>
+                <option value="BSED" {% if quiz_name == 'BSED' %}selected{% endif %}>Bachelor of Secondary Education - Mathematics</option>
+                <option value="BTLED" {% if quiz_name == 'BTLED' %}selected{% endif %}>Bachelor of Technology and Livelihood Education</option>
+                <option value="BSA" {% if quiz_name == 'BSA' %}selected{% endif %}>Bachelor of Science In Agriculture</option>
+                <option value="BSF" {% if quiz_name == 'BSF' %}selected{% endif %}>Bachelor of Science In Forestry</option>
+                <option value="BSES" {% if quiz_name == 'BSES' %}selected{% endif %}>Bachelor of Science In Environmental Science</option>
+                <option value="BSTM" {% if quiz_name == 'BSTM' %}selected{% endif %}>Bachelor of Science In Tourism Management</option>
+                <option value="BSHM" {% if quiz_name == 'BSHM' %}selected{% endif %}>Bachelor of Science In Hospitality Management</option>
+            </select>
+        </form>
+
+        <!-- Rankings table -->
+        <div class="ranking-board">
+            <table class="ranking-table">
+                <thead>
+                    <tr>
+                        <th>Rank</th>
+                        <th>User</th>
+                        <th>Score</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for attempt in attempts %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td>{{ attempt.user.username }}</td>
+                        <td>{{ attempt.score }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="3">No attempts yet for this quiz.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        function toggleDropdown() {
+            const dropdown = document.getElementById("dropdown-menu");
+            dropdown.style.display = (dropdown.style.display === "block") ? "none" : "block";
+        }
+
+        function confirmLogout() {
+            return confirm("Are you sure you want to logout?");
+        }
+
+        document.addEventListener("click", function(event) {
+            const profileIcon = document.querySelector(".profile-icon");
+            const dropdown = document.getElementById("dropdown-menu");
+
+            if (!profileIcon.contains(event.target)) {
+                dropdown.style.display = "none";
+            }
+        });
+    </script>
+
+</body>
+</html>

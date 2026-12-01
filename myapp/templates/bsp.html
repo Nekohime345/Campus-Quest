@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        {% load static %}
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>BSP Course Overview</title>
+        <link rel="stylesheet" href="{% static 'stylesheet/overview.css' %}">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+        <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    </head>
+<body>
+
+    <header>
+        <div class="header-left">
+            <a href="{% url 'home' %}">
+                <img src="{% static 'src/ctulogo.jpg' %}" alt="BSIT Logo" class="logo">
+            </a>
+            <h1 class="main-title">BSP Course Overview</h1>
+        </div>
+        
+        <div class="profile-icon" onclick="toggleDropdown()">
+            <i class="fas fa-user-circle"></i>
+            <div id="dropdown-menu" class="dropdown-menu">
+                <a href="{% url 'profile' %}">Profile</a>
+                <a href="{% url 'login' %}" onclick="return confirmLogout()">Logout</a>
+            </div>            
+        </div>
+    </header>
+    
+    
+<br><br>
+    <section id="course-overview" class="section-container">
+        <h2 class="section-title">About the BSP Program</h2>
+        <br><br>
+        
+        <img src="{% static 'src/cas.png' %}">
+       <br><br>
+        <p class="section-description"> The Bachelor of Science in Psychology is an undergraduate degree program that provides students with a comprehensive understanding of human behavior, mental processes, and the underlying biological, social, and cultural factors that influence them. This program typically includes coursework in areas such as cognitive psychology, developmental psychology, abnormal psychology, social psychology, and research methods. Students also learn to apply statistical techniques to analyze data, enhancing their research skills. This degree prepares graduates for a variety of career paths in fields like counseling, social work, human resources, marketing, and education, among others. </p>
+       
+        </p>
+        <br>
+        <p class="section-description">In addition to foundational knowledge, a Bachelor of Science in Psychology emphasizes critical thinking, analytical skills, and ethical considerations in psychological practice. Many programs also encourage experiential learning through internships, research projects, and community service, allowing students to gain practical experience in real-world settings. Graduates often pursue further studies, such as a Master's or Doctoral degree, to specialize in specific areas of psychology, such as clinical psychology, forensic psychology, or organizational psychology, where they can engage in advanced practice and research.
+            
+        </p>
+    </section>
+<br><br>
+    <h2 class="section-title">Meet Our Faculty</h2>
+    <section id="faculty" class="section-containers">
+       
+        <br>
+        <div class="faculty-list">
+            <div class="faculty-member">
+                <img src="{% static 'src/boy.jpg' %}" alt="June Rey A. Villegas, PhD " class="faculty-photo clickable-photo">
+                <h3 class="faculty-name">June Rey A. Villegas, PhD </h3>
+                <p class="faculty-info"> Asso. Prof. V/ Psychology & Behavioral Sciences </p>
+            </div>
+            <div class="faculty-member">
+                <img src="{% static 'src/boy.jpg' %}" alt="Prof. Rachelle O. Sabella, MA, LPT, RPm" class="faculty-photo clickable-photo">
+                <h3 class="faculty-name">Prof. Rachelle O. Sabella, MA, LPT, RPm</h3>
+                <p class="faculty-info">Chairperson of the BSP </p>
+            </div>
+            <div class="faculty-member">
+                <img src="{% static 'src/boy.jpg' %}" alt="Prof. Rhea Jane L. Caynila, MA, RPm, RGC" class="faculty-photo clickable-photo">
+                <h3 class="faculty-name">Prof. Rhea Jane L. Caynila, MA, RPm, RGC</h3>
+                <p class="faculty-info">Guidance Counselor, Psychology Faculty </p>
+            </div>
+
+            <div class="faculty-member">
+                <img src="{% static 'src/boy.jpg' %}" alt="Prof. Korina Jean M. Regis, RPm" class="faculty-photo clickable-photo">
+                <h3 class="faculty-name">Prof. Korina Jean M. Regis, RPm</h3>
+                <p class="faculty-info">Core Faculty for Psychology </p>
+            </div>
+            <div class="faculty-member">
+                <img src="{% static 'src/boy.jpg' %}" alt="Prof. Lendyl A. Coronel, LPT" class="faculty-photo clickable-photo">
+                <h3 class="faculty-name">Prof. Lendyl A. Coronel, LPT</h3>
+                <p class="faculty-info">Core Faculty for Behavioral Sciences</p>
+            </div>
+            <div class="faculty-member">
+                <img src="{% static 'src/boy.jpg' %}" alt="Prof. Jethro Geldore" class="faculty-photo clickable-photo">
+                <h3 class="faculty-name">Prof. Jethro Geldore</h3>
+                <p class="faculty-info">Core Faculty for Behavioral Sciences </p>
+            </div>
+            <div class="faculty-member">
+                <img src="{% static 'src/boy.jpg' %}" alt="Prof. Marjorie De Joya" class="faculty-photo clickable-photo">
+                <h3 class="faculty-name">Prof. Marjorie De Joya</h3>
+                <p class="faculty-info">Humanities and Social Sciences Chairperson </p>
+            </div>
+            <div class="faculty-member">
+                <img src="{% static 'src/boy.jpg' %}" alt="Prof. Neil John B. Dael" class="faculty-photo clickable-photo">
+                <h3 class="faculty-name">Prof. Neil John B. Dael</h3>
+                <p class="faculty-info">Instructor</p>
+            </div>
+            <div class="faculty-member">
+                <img src="{% static 'src/boy.jpg' %}" alt="Prof. Mardelyn Edemne, JD" class="faculty-photo clickable-photo">
+                <h3 class="faculty-name">Prof. Mardelyn Edemne, JD</h3>
+                <p class="faculty-info">Instructor</p>
+            </div>
+            <div class="faculty-member">
+                <img src="{% static 'src/boy.jpg' %}" alt="Prof. Jones Teleron, LLB" class="faculty-photo clickable-photo">
+                <h3 class="faculty-name">Prof. Jones Teleron, LLB</h3>
+                <p class="faculty-info">Instructor</p>
+            </div>
+            <div class="faculty-member">
+                <img src="{% static 'src/boy.jpg' %}" alt="Prof. Jean Paul Cabigon, MA" class="faculty-photo clickable-photo">
+                <h3 class="faculty-name">Prof. Jean Paul Cabigon, MA</h3>
+                <p class="faculty-info">Instructor</p>
+            </div>
+            <div class="faculty-member">
+                <img src="{% static 'src/boy.jpg' %}" alt="Prof. Mary Joy Gelbolingo" class="faculty-photo clickable-photo">
+                <h3 class="faculty-name">Prof. Mary Joy Gelbolingo</h3>
+                <p class="faculty-info">Instructor</p>
+            </div>
+            <div class="faculty-member">
+                <img src="{% static 'src/boy.jpg' %}" alt="Dr. Anecito Cutillas " class="faculty-photo clickable-photo">
+                <h3 class="faculty-name">Dr. Anecito Cutillas </h3>
+                <p class="faculty-info">Assistant Campus Director</p>
+            </div>
+            
+        </div>
+    </section>
+
+    <section id="continue" class="section-containerss clearfix">
+        <a href="{% url 'quiz-bsp' %}" id="openQuiz" class="quiz-btn">START</a>
+    </section>
+
+    
+    <div id="imageModal" class="modal">
+        <span id="closeModal" class="close">&times;</span>
+        <img class="modal-content" id="modalImage">
+    </div>
+
+    
+    <script src="{% static 'scripts/bsit.js' %}"></script>
+
+    <script>
+        function toggleDropdown() {
+            const dropdown = document.getElementById("dropdown-menu");
+            dropdown.style.display = (dropdown.style.display === "block") ? "none" : "block";
+        }
+    
+        // Confirmation prompt for logout
+        function confirmLogout() {
+            return confirm("Are you sure you want to logout?");
+        }
+    
+        // Close the dropdown if clicked outside
+        document.addEventListener("click", function(event) {
+            const profileIcon = document.querySelector(".profile-icon");
+            const dropdown = document.getElementById("dropdown-menu");
+    
+            if (!profileIcon.contains(event.target)) {
+                dropdown.style.display = "none";
+            }
+        });
+    </script>
+    
+</body>
+</html>

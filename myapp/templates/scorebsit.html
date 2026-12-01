@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SCOREBOARD</title>
+    <link rel="stylesheet" href="{% static 'stylesheet/score.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+    {% csrf_token %}
+    <video autoplay muted loop id="background-video">
+        <source src="{% static 'stylesheet/bgcampus.mp4' %}" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+
+    <div class="header-container">
+        <a href="{% url 'home' %}" class="home-link">
+            <img src="{% static 'src/logo1.png' %}" alt="Back to Overview" class="back-image">
+        </a>
+        <h1 class="quiz-title">
+            <span class="campus-text">Campus</span> 
+            <span class="quest-text">Quest</span>
+        </h1>
+
+        <div class="profile-icon" onclick="toggleDropdown()">
+            <i class="fas fa-user-circle"></i>
+            <div id="dropdown-menu" class="dropdown-menu">
+                <a href="{% url 'profile' %}">Profile</a>
+                <a href="{% url 'login' %}" onclick="return confirmLogout()">Logout</a>
+            </div>            
+        </div>
+    </div>
+
+    <div class="scoreboard-container">
+        <h3>Congratulations, you finished the quiz!</h3>
+        
+        <div class="score-container">
+            <div class="score-box">
+                <p id="scoreDisplay" class="score-item">0</p>
+                <p class="score-label">Correct</p>
+            </div>
+            <div class="score-box">
+                <p id="wrongDisplay" class="score-item">0</p>
+                <p class="score-label">Wrong</p>
+            </div>
+        </div>
+
+        <p id="rankDisplay">Your Rank: Calculating...</p>
+
+        <div class="text-label">
+            <p>Accuracy:</p>
+        </div>
+        <div class="progress-container">
+            <span class="progress-text" id="accuracyText">Accuracy: 0%</span>
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <a href="{% url 'quizbsit' %}" class="restart-button">Restart Quiz</a>
+    </div>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const quizName = urlParams.get('quiz');
+        const score = parseInt(urlParams.get('score')) || 0;
+        const correctAnswers = parseInt(urlParams.get('correct')) || 0;
+        const wrongAnswers = parseInt(urlParams.get('wrong')) || 0;
+
+        const totalAnswers = correctAnswers + wrongAnswers;
+        const accuracy = totalAnswers > 0 ? ((correctAnswers / totalAnswers) * 100).toFixed(2) : 0;
+
+        document.getElementById('scoreDisplay').textContent = correctAnswers;
+        document.getElementById('wrongDisplay').textContent = wrongAnswers;
+        document.getElementById('accuracyText').textContent = `Accuracy: ${accuracy}%`;
+        document.getElementById('progressBar').style.width = `${accuracy}%`;
+
+        console.log(`Quiz: ${quizName}, Score: ${score}, Correct: ${correctAnswers}, Wrong: ${wrongAnswers}, Accuracy: ${accuracy}%`);
+
+        // Fetch the leaderboard data to calculate rank
+        fetch(`/api/leaderboard?quiz=${quizName}`)
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                return response.json();
+            })
+            .then(data => {
+                // Sort scores in descending order
+                data.leaderboard.sort((a, b) => b.score - a.score);
+
+                // Find the rank of the current user
+                let rank = 1;
+                for (let i = 0; i < data.leaderboard.length; i++) {
+                    if (data.leaderboard[i].score > score) {
+                        rank++;
+                    } else {
+                        break;
+                    }
+                }
+
+                document.getElementById('rankDisplay').textContent = `Your Rank: ${rank}`;
+            })
+            .catch(error => {
+                console.error('Error fetching leaderboard:', error);
+                document.getElementById('rankDisplay').textContent = 'Your Rank: N/A';
+            });
+
+        function toggleDropdown() {
+            const dropdown = document.getElementById("dropdown-menu");
+            dropdown.style.display = (dropdown.style.display === "block") ? "none" : "block";
+        }
+
+        function confirmLogout() {
+            return confirm("Are you sure you want to logout?");
+        }
+
+        document.addEventListener("click", function(event) {
+            const profileIcon = document.querySelector(".profile-icon");
+            const dropdown = document.getElementById("dropdown-menu");
+
+            if (!profileIcon.contains(event.target)) {
+                dropdown.style.display = "none";
+            }
+        });
+    </script>
+</body>
+</html>
