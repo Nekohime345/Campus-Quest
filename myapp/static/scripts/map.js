@@ -6,13 +6,16 @@ import { GLTFLoader } from '../modules/loaders/GLTFLoader.js';
 const canvas = document.querySelector("canvas.webgl")
 const renderer = new THREE.WebGLRenderer({ 
     antialias: true,
-    canvas: canvas
+    canvas: canvas,
+    powerPreference: 'high-performance'
 })
 renderer.outputColorSpace = THREE.SRGBColorSpace
 
 renderer.setSize(window.innerWidth, window.innerHeight)  // Fix the size reference
 renderer.setClearColor('#77B7FF')
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))  // Limit pixel ratio for performance
+const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches
+const getRenderPixelRatio = () => Math.min(window.devicePixelRatio || 1, isCoarsePointer ? 1.5 : 2)
+renderer.setPixelRatio(getRenderPixelRatio())
 
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -22,10 +25,6 @@ document.body.appendChild(renderer.domElement)
 
 //Scene
 const scene = new THREE.Scene()
-
-//axesHelper
-const axesHelper = new THREE.AxesHelper(50);
-scene.add(axesHelper);
 
 //Camera
 const camera = new THREE.PerspectiveCamera(30, window.innerWidth/window.innerHeight,1, 1000)
@@ -54,7 +53,7 @@ window.addEventListener('resize', () => {
 
     // Update renderer
     renderer.setSize(width, height)
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
+    renderer.setPixelRatio(getRenderPixelRatio())
 })
 
 //Create a DirectionalLight and turn on shadows for the light
@@ -65,27 +64,27 @@ scene.add( toplight );
 
 const backlight = new THREE.DirectionalLight( 0xffffff, 0.3);
 backlight.position.set( 400, 100, 50 ); //default; light shining from top
-backlight.castShadow = true; // default false
+backlight.castShadow = true;
 scene.add( backlight );
 
 const frontlight = new THREE.DirectionalLight( 0xffffff, 0.3);
 frontlight.position.set( 0, 100, 50 ); //default; light shining from top
-frontlight.castShadow = true; // default false
+frontlight.castShadow = true;
 scene.add( frontlight );
 
 const rightlight = new THREE.DirectionalLight( 0xffffff, 0.5);
 rightlight.position.set( 200, 100, 200 ); //default; light shining from top
-rightlight.castShadow = true; // default false
+rightlight.castShadow = true;
 scene.add( rightlight );
 
 const leftlight = new THREE.DirectionalLight( 0xffffff, 0.5);
 leftlight.position.set( 200, 100, -100 ); //default; light shining from top
-leftlight.castShadow = true; // default false
+leftlight.castShadow = true;
 scene.add( leftlight );
 
 //Set up shadow properties for the light
-toplight.shadow.mapSize.width = 4096; // default
-toplight.shadow.mapSize.height = 4096; // default
+const mainShadowResolution = isCoarsePointer ? 2048 : 4096;
+toplight.shadow.mapSize.set(mainShadowResolution, mainShadowResolution);
 toplight.shadow.camera.near = 0.5; // default
 toplight.shadow.camera.far = 1000; // default
 toplight.shadow.camera.left = -250;
@@ -379,34 +378,33 @@ window.addEventListener('pointermove', (event) => {
       document.body.style.cursor = 'default'; // Reset cursor
     }
   });
-// Animation loop for visibility and scaling
-function animateSprites() {
+// Update sign visibility with the main render loop instead of scheduling another loop.
+const animationClock = new THREE.Clock();
+let currentFrameScale = 1;
+function updateSprites() {
+  const easing = 1 - Math.pow(0.9, currentFrameScale);
   sprites.forEach((sprite) => {
     const distance = camera.position.distanceTo(sprite.position);
 
     if (distance <= visibilityRange) {
       // Sprite is in range: gradually enlarge
       sprite.visible = true;
-      sprite.scale.lerp(maxScale, 0.1); // Smoothly scale up
+      sprite.scale.lerp(maxScale, easing); // Smoothly scale up at any frame rate
     }
     else if (distance >= 300) {
         // Sprite is in range: gradually enlarge
         sprite.visible = true;
-        sprite.scale.lerp(maxScale, 0.1); // Smoothly scale up
+        sprite.scale.lerp(maxScale, easing); // Smoothly scale up at any frame rate
     } else {
       // Sprite is out of range: gradually shrink and hide
-      sprite.scale.lerp(minScale, 0.1); // Smoothly scale down
+      sprite.scale.lerp(minScale, easing); // Smoothly scale down at any frame rate
       if (sprite.scale.x <= minScale.x + 0.01) {
         sprite.visible = false; // Hide when fully shrunk
       }
     }
   });
 
-  // Continue the animation loop
-  requestAnimationFrame(animateSprites);
 }
-
-animateSprites()
 
 let followModel = true;
 const rightClickIcon = document.querySelector(".right-click-icon");
@@ -582,61 +580,43 @@ document.querySelectorAll(".box").forEach((box) => {
     box.addEventListener("click", () => toggleImage(box));
 });
 
-function updateGates(open) {
-    const leftGateTargetRotation = open ? Math.PI / 2 : 0; // Target rotation for the left gate (45 degrees for open, 0 for closed)
-    const rightGateTargetRotation = open ? -Math.PI / 2 : 0; // Target rotation for the right gate (-45 degrees for open, 0 for closed)
+function updateGates(open, frameScale) {
+    if (!leftGate || !rightGate) return;
 
-    const rotationSpeed = 0.02; // Speed of gate animation
-
-    function animateGates() {
-        let gatesAreAtTarget = true;
-
-        if (open) {
-            if (leftGate.rotation.y < leftGateTargetRotation) {
-                leftGate.rotation.y += rotationSpeed;
-                gatesAreAtTarget = false;
-            }
-            if (rightGate.rotation.y > rightGateTargetRotation) {
-                rightGate.rotation.y -= rotationSpeed;
-                gatesAreAtTarget = false;
-            }
-        } else {
-            if (leftGate.rotation.y > leftGateTargetRotation) {
-                leftGate.rotation.y -= rotationSpeed;
-                gatesAreAtTarget = false;
-            }
-            if (rightGate.rotation.y < rightGateTargetRotation) {
-                rightGate.rotation.y += rotationSpeed;
-                gatesAreAtTarget = false;
-            }
-        }
-
-        if (!gatesAreAtTarget) {
-            requestAnimationFrame(animateGates);
-        }
-    }
-
-    animateGates();
+    const target = open ? Math.PI / 2 : 0;
+    const step = 0.02 * frameScale;
+    const leftRotation = leftGate.rotation.y;
+    const rightRotation = rightGate.rotation.y;
+    leftGate.rotation.y = leftRotation < target
+        ? Math.min(leftRotation + step, target)
+        : Math.max(leftRotation - step, target);
+    rightGate.rotation.y = rightRotation > -target
+        ? Math.max(rightRotation - step, -target)
+        : Math.min(rightRotation + step, -target);
 }
 
 // Check if the car is in range of the gates
+const gateWorldPosition = new THREE.Vector3();
+const carWorldPosition = new THREE.Vector3();
 function isCarInRange() {
-    const gatePosition = new THREE.Vector3();
-    const carPosition = new THREE.Vector3();
+    if (!leftGate || !model) return false;
+    leftGate.getWorldPosition(gateWorldPosition);
+    model.getWorldPosition(carWorldPosition);
 
-    if (leftGate) leftGate.getWorldPosition(gatePosition);
-    if (model) model.getWorldPosition(carPosition);
-
-    const distance = gatePosition.distanceTo(carPosition);
+    const distance = gateWorldPosition.distanceTo(carWorldPosition);
     return distance < 10; // Adjust the range threshold as needed
 }
 
+const forwardVector = new THREE.Vector3(3, 0, 0);
 function animate() {
 
     requestAnimationFrame(animate);
+    // Keep gameplay speeds consistent on phones with lower or variable frame rates.
+    currentFrameScale = Math.min(animationClock.getDelta() * 60, 3);
 
     const carInRange = isCarInRange();
-    updateGates(carInRange);
+    updateGates(carInRange, currentFrameScale);
+    updateSprites();
 
     if (followModel && model) {
         CamControls.target.copy(model.position);
@@ -650,47 +630,46 @@ function animate() {
 
         // Check if the user is pressing the keys
         if (keyState.d && keyState.w) {
-            model.rotation.y -= turnSpeed;  // Turn left
+            model.rotation.y -= turnSpeed * currentFrameScale;  // Turn left
         }
         if (keyState.a && keyState.w) {
-            model.rotation.y += turnSpeed;  // Turn right
+            model.rotation.y += turnSpeed * currentFrameScale;  // Turn right
         }
         if (keyState.a && keyState.s) {
-            model.rotation.y -= turnSpeed;  // Turn right
+            model.rotation.y -= turnSpeed * currentFrameScale;  // Turn right
         }
         if (keyState.d && keyState.s) {
-            model.rotation.y += turnSpeed;  // Turn left
+            model.rotation.y += turnSpeed * currentFrameScale;  // Turn left
         }
 
         // Move the car based on its local direction
-        const forwardVector = new THREE.Vector3(3, 0, 0); // Local forward direction
-        forwardVector.applyQuaternion(model.quaternion); // Apply car's current rotation
+        forwardVector.set(3, 0, 0).applyQuaternion(model.quaternion);
 
         if (keyState.w) {  // Move forward
-            model.position.add(forwardVector.multiplyScalar(moveSpeed));
+            model.position.addScaledVector(forwardVector, moveSpeed * currentFrameScale);
         }
         if (keyState.s) {  // Move backward
-            model.position.add(forwardVector.multiplyScalar(-moveSpeed));
+            model.position.addScaledVector(forwardVector, -moveSpeed * currentFrameScale);
         }
     }
     if (frontLeftWheel && frontRightWheel) {
-    
+        const wheelStep = wheelTurnAngle * currentFrameScale;
         if (keyState.d) {
             // Turn wheels left
             if (frontLeftWheel.rotation.z < maxTurnAngle) {
-                frontLeftWheel.rotation.z += wheelTurnAngle;
-                frontRightWheel.rotation.z += wheelTurnAngle;
-                frontLeftWheel.position.x -= wheelTurnAngle;
-                frontRightWheel.position.x += wheelTurnAngle;
+                frontLeftWheel.rotation.z += wheelStep;
+                frontRightWheel.rotation.z += wheelStep;
+                frontLeftWheel.position.x -= wheelStep;
+                frontRightWheel.position.x += wheelStep;
             }
         }
         if (keyState.a) {
             // Turn wheels right
             if (frontLeftWheel.rotation.z > (maxTurnAngle - 0.7)) {
-                frontLeftWheel.rotation.z -= wheelTurnAngle;
-                frontRightWheel.rotation.z -= wheelTurnAngle;
-                frontLeftWheel.position.x += wheelTurnAngle;
-                frontRightWheel.position.x -= wheelTurnAngle;
+                frontLeftWheel.rotation.z -= wheelStep;
+                frontRightWheel.rotation.z -= wheelStep;
+                frontLeftWheel.position.x += wheelStep;
+                frontRightWheel.position.x -= wheelStep;
             }
         }
     }
