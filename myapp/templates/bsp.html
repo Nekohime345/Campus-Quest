@@ -13,46 +13,54 @@
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
         <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
     </head>
-<body>
+<body class="overview-page">
 
     <header>
         <div class="header-left">
-            <a href="{% url 'home' %}">
+            <a href="{% url 'index' %}">
                 <img src="{% static 'src/ctulogo.jpg' %}" alt="BSIT Logo" class="logo">
             </a>
             <h1 class="main-title">BSP Course Overview</h1>
         </div>
-        
+
         <div class="profile-icon" onclick="toggleDropdown()">
             <i class="fas fa-user-circle"></i>
             <div id="dropdown-menu" class="dropdown-menu">
                 <a href="{% url 'profile' %}">Profile</a>
                 <a href="{% url 'login' %}" onclick="return confirmLogout()">Logout</a>
-            </div>            
+            </div>
         </div>
     </header>
-    
-    
-<br><br>
+
+
+
     <section id="course-overview" class="section-container">
-        <h2 class="section-title">About the BSP Program</h2>
-        <br><br>
-        
-        <img src="{% static 'src/cas.png' %}">
-       <br><br>
-        <p class="section-description"> The Bachelor of Science in Psychology is an undergraduate degree program that provides students with a comprehensive understanding of human behavior, mental processes, and the underlying biological, social, and cultural factors that influence them. This program typically includes coursework in areas such as cognitive psychology, developmental psychology, abnormal psychology, social psychology, and research methods. Students also learn to apply statistical techniques to analyze data, enhancing their research skills. This degree prepares graduates for a variety of career paths in fields like counseling, social work, human resources, marketing, and education, among others. </p>
-       
+        <div class="overview-copy">
+            <p class="overview-eyebrow">PROGRAM OVERVIEW</p>
+            <h2 class="section-title">About the BSP Program</h2>
+            <div class="overview-description">
+                <p class="section-description"> The Bachelor of Science in Psychology is an undergraduate degree program that provides students with a comprehensive understanding of human behavior, mental processes, and the underlying biological, social, and cultural factors that influence them. This program typically includes coursework in areas such as cognitive psychology, developmental psychology, abnormal psychology, social psychology, and research methods. Students also learn to apply statistical techniques to analyze data, enhancing their research skills. This degree prepares graduates for a variety of career paths in fields like counseling, social work, human resources, marketing, and education, among others. </p>
+                <p class="section-description">In addition to foundational knowledge, a Bachelor of Science in Psychology emphasizes critical thinking, analytical skills, and ethical considerations in psychological practice. Many programs also encourage experiential learning through internships, research projects, and community service, allowing students to gain practical experience in real-world settings. Graduates often pursue further studies, such as a Master's or Doctoral degree, to specialize in specific areas of psychology, such as clinical psychology, forensic psychology, or organizational psychology, where they can engage in advanced practice and research.
+
         </p>
-        <br>
-        <p class="section-description">In addition to foundational knowledge, a Bachelor of Science in Psychology emphasizes critical thinking, analytical skills, and ethical considerations in psychological practice. Many programs also encourage experiential learning through internships, research projects, and community service, allowing students to gain practical experience in real-world settings. Graduates often pursue further studies, such as a Master's or Doctoral degree, to specialize in specific areas of psychology, such as clinical psychology, forensic psychology, or organizational psychology, where they can engage in advanced practice and research.
-            
-        </p>
+            </div>
+            <div class="overview-actions">
+                <a href="{% url 'quiz-bsp' %}" class="quiz-btn overview-quiz-btn" aria-label="Start the program quiz">Start the program quiz</a>
+                <a href="#faculty" class="faculty-shortcut">Meet the faculty <span aria-hidden="true">&darr;</span></a>
+            </div>
+        </div>
+        <aside class="overview-visual" aria-label="Program emblem and campus">
+            <img src="{% static 'src/cas.png' %}" alt="Program emblem" class="overview-program-image">
+            <p>CEBU TECHNOLOGICAL UNIVERSITY <span>&middot;</span> ARGAO CAMPUS</p>
+        </aside>
     </section>
-<br><br>
-    <h2 class="section-title">Meet Our Faculty</h2>
+
     <section id="faculty" class="section-containers">
-       
-        <br>
+        <div class="faculty-heading">
+            <p class="overview-eyebrow">THE PEOPLE BEHIND THE PROGRAM</p>
+            <h2 class="section-title">Meet Our Faculty</h2>
+            <p>Learn more about the faculty supporting this program.</p>
+        </div>
         <div class="faculty-list">
             <div class="faculty-member">
                 <img src="{% static 'src/boy.jpg' %}" alt="June Rey A. Villegas, PhD " class="faculty-photo clickable-photo">
@@ -120,21 +128,20 @@
                 <h3 class="faculty-name">Dr. Anecito Cutillas </h3>
                 <p class="faculty-info">Assistant Campus Director</p>
             </div>
-            
+
         </div>
+
     </section>
 
-    <section id="continue" class="section-containerss clearfix">
-        <a href="{% url 'quiz-bsp' %}" id="openQuiz" class="quiz-btn">START</a>
-    </section>
 
-    
+
+
     <div id="imageModal" class="modal">
         <span id="closeModal" class="close">&times;</span>
         <img class="modal-content" id="modalImage">
     </div>
 
-    
+
     <script src="{% static 'scripts/bsit.js' %}"></script>
 
     <script>
@@ -142,22 +149,22 @@
             const dropdown = document.getElementById("dropdown-menu");
             dropdown.style.display = (dropdown.style.display === "block") ? "none" : "block";
         }
-    
+
         // Confirmation prompt for logout
         function confirmLogout() {
             return confirm("Are you sure you want to logout?");
         }
-    
+
         // Close the dropdown if clicked outside
         document.addEventListener("click", function(event) {
             const profileIcon = document.querySelector(".profile-icon");
             const dropdown = document.getElementById("dropdown-menu");
-    
+
             if (!profileIcon.contains(event.target)) {
                 dropdown.style.display = "none";
             }
         });
     </script>
-    
+
 </body>
 </html>

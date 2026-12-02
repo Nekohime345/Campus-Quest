@@ -13,46 +13,56 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 </head>
-<body>
+<body class="overview-page">
 
 
     <header>
         <div class="header-left">
-            
-            <a href="{% url 'home' %}">
+
+            <a href="{% url 'index' %}">
                 <img src="{% static 'src/ctulogo.jpg' %}" alt="BSIT Logo" class="logo">
             </a>
             <h1 class="main-title">BSIT Course Overview</h1>
         </div>
-        
+
         <div class="profile-icon" onclick="toggleDropdown()">
             <i class="fas fa-user-circle"></i>
             <div id="dropdown-menu" class="dropdown-menu">
                 <a href="{% url 'profile' %}">Profile</a>
                 <a href="{% url 'login' %}" onclick="return confirmLogout()">Logout</a>
-            </div>            
+            </div>
         </div>
     </header>
-    
-    
-<br><br>
+
+
+
     <section id="course-overview" class="section-container">
-        <h2 class="section-title">About the BSIT Program</h2>
-        <br><br>
-        
-       <img src="{% static 'src/itlogo.jpg' %}">
-       <br><br>
-        <p class="section-description">The Bachelor of Science in Information Technology (BS IT) is a four-year degree program that equips students with the basic ability to conceptualize, design and implement software applications. It prepares students to be IT professionals who are able to perform installation, operation, development, maintenance, and administration of computer applications. The goal of the program is to produce information technologists who can assist individuals and organizations in solving problems using information technology techniques and processes. 
+        <div class="overview-copy">
+            <p class="overview-eyebrow">PROGRAM OVERVIEW</p>
+            <h2 class="section-title">About the BSIT Program</h2>
+            <div class="overview-description">
+                <p class="section-description">The Bachelor of Science in Information Technology (BS IT) is a four-year degree program that equips students with the basic ability to conceptualize, design and implement software applications. It prepares students to be IT professionals who are able to perform installation, operation, development, maintenance, and administration of computer applications. The goal of the program is to produce information technologists who can assist individuals and organizations in solving problems using information technology techniques and processes.
 
         </p>
-        <br>
-        <p class="section-description">Additionally, the program emphasizes hands-on learning through workshops and internships, allowing students to apply their skills in real-world scenarios. The goal is to produce information technologists who can effectively assist individuals and organizations in solving complex problems using advanced information technology techniques and processes, ensuring they are well-prepared for successful careers in the dynamic IT industry.</p>
+                <p class="section-description">Additionally, the program emphasizes hands-on learning through workshops and internships, allowing students to apply their skills in real-world scenarios. The goal is to produce information technologists who can effectively assist individuals and organizations in solving complex problems using advanced information technology techniques and processes, ensuring they are well-prepared for successful careers in the dynamic IT industry.</p>
+            </div>
+            <div class="overview-actions">
+                <a href="{% url 'quizbsit' %}" class="quiz-btn overview-quiz-btn" aria-label="Start the program quiz">Start the program quiz</a>
+                <a href="#faculty" class="faculty-shortcut">Meet the faculty <span aria-hidden="true">&darr;</span></a>
+            </div>
+        </div>
+        <aside class="overview-visual" aria-label="Program emblem and campus">
+            <img src="{% static 'src/itlogo.jpg' %}" alt="Program emblem" class="overview-program-image">
+            <p>CEBU TECHNOLOGICAL UNIVERSITY <span>&middot;</span> ARGAO CAMPUS</p>
+        </aside>
     </section>
-<br><br>
-    <h2 class="section-title">Meet Our Faculty</h2>
+
     <section id="faculty" class="section-containers">
-       
-        <br>
+        <div class="faculty-heading">
+            <p class="overview-eyebrow">THE PEOPLE BEHIND THE PROGRAM</p>
+            <h2 class="section-title">Meet Our Faculty</h2>
+            <p>Learn more about the faculty supporting this program.</p>
+        </div>
         <div class="faculty-list">
             <div class="faculty-member">
                 <img src="{% static 'src/morris.jpg' %}" alt="Prof. Morris Dayaganon" class="faculty-photo clickable-photo">
@@ -91,42 +101,41 @@
                 <p class="faculty-info">Part-Time Instructor</p>
             </div>
         </div>
+
     </section>
 
-    <section id="continue" class="section-containerss clearfix">
-        <a href="{% url 'quizbsit' %}" id="openQuiz" class="quiz-btn">START</a>
-    </section>
 
-    
+
+
     <div id="imageModal" class="modal">
         <span id="closeModal" class="close">&times;</span>
         <img class="modal-content" id="modalImage">
     </div>
 
-    
-    <script src="{% static 'scripts/bsit.js' %}"></script> 
+
+    <script src="{% static 'scripts/bsit.js' %}"></script>
 
     <script>
         function toggleDropdown() {
             const dropdown = document.getElementById("dropdown-menu");
             dropdown.style.display = (dropdown.style.display === "block") ? "none" : "block";
         }
-    
+
         // Confirmation prompt for logout
         function confirmLogout() {
             return confirm("Are you sure you want to logout?");
         }
-    
+
         // Close the dropdown if clicked outside
         document.addEventListener("click", function(event) {
             const profileIcon = document.querySelector(".profile-icon");
             const dropdown = document.getElementById("dropdown-menu");
-    
+
             if (!profileIcon.contains(event.target)) {
                 dropdown.style.display = "none";
             }
         });
     </script>
-    
+
 </body>
 </html>

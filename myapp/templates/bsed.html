@@ -13,48 +13,56 @@
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
         <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
     </head>
-<body>
+<body class="overview-page">
 
     <header>
         <div class="header-left">
-            <a href="{% url 'home' %}">
+            <a href="{% url 'index' %}">
                 <img src="{% static 'src/ctulogo.jpg' %}" alt="BSIT Logo" class="logo">
             </a>
             <h1 class="main-title">BSED Math Course Overview</h1>
         </div>
-        
+
         <div class="profile-icon" onclick="toggleDropdown()">
             <i class="fas fa-user-circle"></i>
             <div id="dropdown-menu" class="dropdown-menu">
                 <a href="{% url 'profile' %}">Profile</a>
                 <a href="{% url 'login' %}" onclick="return confirmLogout()">Logout</a>
-            </div>          
+            </div>
         </div>
     </header>
-    
-    
-    
-<br><br>
+
+
+
+
     <section id="course-overview" class="section-container">
-        <h2 class="section-title">About the BSED Program</h2>
-        <br><br>
-        
-        <img src="{% static 'src/educlogo.jpg' %}">
-       <br><br>
-        <p class="section-description">A Bachelor of Secondary Education (BSED) major in Mathematics is a degree program designed for students who wish to pursue a career as secondary school mathematics teachers. The program focuses on equipping students with a strong foundation in mathematical theory, problem-solving techniques, and teaching methodologies specific to the subject. Students are trained in areas such as algebra, calculus, geometry, statistics, probability, and number theory, ensuring they are well-versed in the core concepts of mathematics. Alongside the academic curriculum, the program also incorporates pedagogical strategies, helping future educators develop skills in classroom management, lesson planning, and instructional design.
+        <div class="overview-copy">
+            <p class="overview-eyebrow">PROGRAM OVERVIEW</p>
+            <h2 class="section-title">About the BSED Program</h2>
+            <div class="overview-description">
+                <p class="section-description">A Bachelor of Secondary Education (BSED) major in Mathematics is a degree program designed for students who wish to pursue a career as secondary school mathematics teachers. The program focuses on equipping students with a strong foundation in mathematical theory, problem-solving techniques, and teaching methodologies specific to the subject. Students are trained in areas such as algebra, calculus, geometry, statistics, probability, and number theory, ensuring they are well-versed in the core concepts of mathematics. Alongside the academic curriculum, the program also incorporates pedagogical strategies, helping future educators develop skills in classroom management, lesson planning, and instructional design.
        <br><br>
        The BSED major in Mathematics emphasizes the importance of effective communication and fostering a positive learning environment for students. Aspiring teachers are prepared to address diverse learning needs and adapt their teaching styles to engage students with varying levels of mathematical ability. The program also includes field experiences, such as teaching practicums, where students gain hands-on experience in actual classrooms, applying the knowledge and skills they have learned. Upon completion, graduates are prepared to teach mathematics at the secondary school level and contribute to the development of students' analytical thinking and problem-solving skills.
 
         </p>
-        <br>
-        
-        
+            </div>
+            <div class="overview-actions">
+                <a href="{% url 'quiz-bsed' %}" class="quiz-btn overview-quiz-btn" aria-label="Start the program quiz">Start the program quiz</a>
+                <a href="#faculty" class="faculty-shortcut">Meet the faculty <span aria-hidden="true">&darr;</span></a>
+            </div>
+        </div>
+        <aside class="overview-visual" aria-label="Program emblem and campus">
+            <img src="{% static 'src/educlogo.jpg' %}" alt="Program emblem" class="overview-program-image">
+            <p>CEBU TECHNOLOGICAL UNIVERSITY <span>&middot;</span> ARGAO CAMPUS</p>
+        </aside>
     </section>
-<br><br>
-    <h2 class="section-title">Meet Our Faculty</h2>
+
     <section id="faculty" class="section-containers">
-       
-        <br>
+        <div class="faculty-heading">
+            <p class="overview-eyebrow">THE PEOPLE BEHIND THE PROGRAM</p>
+            <h2 class="section-title">Meet Our Faculty</h2>
+            <p>Learn more about the faculty supporting this program.</p>
+        </div>
         <div class="faculty-list">
             <div class="faculty-member">
                 <img src="{% static 'src/boy.jpg' %}" alt="Dr. Marichou L. Carreon " class="faculty-photo clickable-photo">
@@ -84,44 +92,43 @@
                 <h3 class="faculty-name">Dr. Jean F. Puerto  </h3>
                 <p class="faculty-info"> Asso. Prof. V/ Campus Director, Oslob-Ginatilan </p>
             </div>
-            
-           
+
+
         </div>
+
     </section>
 
-    <section id="continue" class="section-containerss clearfix">
-        <a href="{% url 'quiz-bsed' %}" id="openQuiz" class="quiz-btn">START</a>
-    </section>
 
-    
+
+
     <div id="imageModal" class="modal">
         <span id="closeModal" class="close">&times;</span>
         <img class="modal-content" id="modalImage">
     </div>
 
-    
-    <script src="{% static 'scripts/bsit.js' %}"></script> 
+
+    <script src="{% static 'scripts/bsit.js' %}"></script>
     <script>
         function toggleDropdown() {
             const dropdown = document.getElementById("dropdown-menu");
             dropdown.style.display = (dropdown.style.display === "block") ? "none" : "block";
         }
-    
+
         // Confirmation prompt for logout
         function confirmLogout() {
             return confirm("Are you sure you want to logout?");
         }
-    
+
         // Close the dropdown if clicked outside
         document.addEventListener("click", function(event) {
             const profileIcon = document.querySelector(".profile-icon");
             const dropdown = document.getElementById("dropdown-menu");
-    
+
             if (!profileIcon.contains(event.target)) {
                 dropdown.style.display = "none";
             }
         });
     </script>
-    
+
 </body>
 </html>

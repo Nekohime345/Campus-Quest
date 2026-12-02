@@ -13,7 +13,7 @@
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
         <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
     </head>
-<body>
+<body class="quiz-page">
     {% csrf_token %}
     <video autoplay muted loop id="background-video">
         <source src="{% static 'src/bgcampus.mp4' %}" type="video/mp4">
@@ -25,7 +25,7 @@
             <img src="{% static 'src/logo1.png' %}" alt="Back to Overview" class="back-image">
         </a>
         <h1 class="quiz-title">
-            <span class="campus-text">Campus</span> 
+            <span class="campus-text">Campus</span>
             <span class="quest-text">Quest</span>
         </h1>
         <div class="profile-icon" onclick="toggleDropdown()">
@@ -33,28 +33,38 @@
             <div id="dropdown-menu" class="dropdown-menu">
                 <a href="{% url 'profile' %}">Profile</a>
                 <a href="{% url 'login' %}" onclick="return confirmLogout()">Logout</a>
-            </div>            
+            </div>
         </div>
     </div>
-    
+
 
     <div class="quiz-container">
-        
+
         <button id="toggle-sound-btn" onclick="toggleSound()">
             <i class="fas fa-volume-up" id="sound-icon"></i>
         </button>
         <br>
+        <div class="quiz-progress-head">
+            <div class="quiz-progress-copy">
+                <p class="quiz-overline">PROGRAM QUIZ</p>
+                <p id="question-progress" class="question-progress" aria-live="polite">Preparing your quiz&hellip;</p>
+            </div>
+            <div class="quiz-progress-track" id="quiz-progress" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <span id="quiz-progress-fill"></span>
+            </div>
+        </div>
+        <p class="quiz-instructions">Choose the best answer before the timer runs out.</p>
         <div id="quiz-box">
             <div class="question-box">
-                <h2 class="question" id="question"></h2> 
+                <h2 class="question" id="question" aria-live="polite"></h2>
             </div>
             <div class="options">
-                <div class="option" onclick="selectOption('A')" id="optionA"></div>
-                <div class="option" onclick="selectOption('B')" id="optionB"></div>
-                <div class="option" onclick="selectOption('C')" id="optionC"></div>
-                <div class="option" onclick="selectOption('D')" id="optionD"></div>
+                <button class="option" type="button" onclick="selectOption('A')" id="optionA" aria-label="Answer A"></button>
+                <button class="option" type="button" onclick="selectOption('B')" id="optionB" aria-label="Answer B"></button>
+                <button class="option" type="button" onclick="selectOption('C')" id="optionC" aria-label="Answer C"></button>
+                <button class="option" type="button" onclick="selectOption('D')" id="optionD" aria-label="Answer D"></button>
             </div>
-            <div class="timer" id="timer"></div>
+            <div class="timer-wrap"><span class="timer-caption">Seconds remaining</span><div class="timer" id="timer" role="timer" aria-live="polite"></div></div>
         </div>
     </div>
 
@@ -69,22 +79,22 @@
             const dropdown = document.getElementById("dropdown-menu");
             dropdown.style.display = (dropdown.style.display === "block") ? "none" : "block";
         }
-    
+
         // Confirmation prompt for logout
         function confirmLogout() {
             return confirm("Are you sure you want to logout?");
         }
-    
+
         // Close the dropdown if clicked outside
         document.addEventListener("click", function(event) {
             const profileIcon = document.querySelector(".profile-icon");
             const dropdown = document.getElementById("dropdown-menu");
-    
+
             if (!profileIcon.contains(event.target)) {
                 dropdown.style.display = "none";
             }
         });
     </script>
-    
+
 </body>
 </html>

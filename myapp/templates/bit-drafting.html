@@ -13,34 +13,33 @@
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
         <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
     </head>
-<body>
+<body class="overview-page">
 
     <header>
         <div class="header-left">
-            
-            <a href="{% url 'home' %}">
+
+            <a href="{% url 'index' %}">
                 <img src="{% static 'src/ctulogo.jpg' %}" alt="BSIT Logo" class="logo">
             </a>
             <h1 class="main-title">BIT Drafting Course Overview</h1>
         </div>
-        
+
         <div class="profile-icon" onclick="toggleDropdown()">
             <i class="fas fa-user-circle"></i>
             <div id="dropdown-menu" class="dropdown-menu">
                 <a href="{% url 'profile' %}">Profile</a>
                 <a href="{% url 'login' %}" onclick="return confirmLogout()">Logout</a>
-            </div>            
+            </div>
         </div>
     </header>
-    
+
     <br>
     <section id="course-overview" class="section-container">
-        <h2 class="section-title">About the BIT-Major in Drafting Program</h2>
-        <br>
-        <br>
-        <img src="{% static 'src/bitlogo.jpg' %}">
-       <br><br>
-        <p class="section-description">At Cebu Technological University (CTU) Argao, the BIT (Bachelor of Industrial Technology) with a major in Drafting focuses on training students in technical drawing and design skills. This program combines principles of industrial technology and engineering drawing, teaching students to create precise technical diagrams, blueprints, and 3D models. Key areas include:
+        <div class="overview-copy">
+            <p class="overview-eyebrow">PROGRAM OVERVIEW</p>
+            <h2 class="section-title">About the BIT-Major in Drafting Program</h2>
+            <div class="overview-description">
+                <p class="section-description">At Cebu Technological University (CTU) Argao, the BIT (Bachelor of Industrial Technology) with a major in Drafting focuses on training students in technical drawing and design skills. This program combines principles of industrial technology and engineering drawing, teaching students to create precise technical diagrams, blueprints, and 3D models. Key areas include:
             <br><br>
             1. Technical Drafting – Mastery of manual and computer-aided drafting (CAD) for engineering and architectural designs.
             <br>
@@ -54,13 +53,24 @@
 
 
         </p>
-        
+            </div>
+            <div class="overview-actions">
+                <a href="{% url 'quizbit-drafting' %}" class="quiz-btn overview-quiz-btn" aria-label="Start the program quiz">Start the program quiz</a>
+                <a href="#faculty" class="faculty-shortcut">Meet the faculty <span aria-hidden="true">&darr;</span></a>
+            </div>
+        </div>
+        <aside class="overview-visual" aria-label="Program emblem and campus">
+            <img src="{% static 'src/bitlogo.jpg' %}" alt="Program emblem" class="overview-program-image">
+            <p>CEBU TECHNOLOGICAL UNIVERSITY <span>&middot;</span> ARGAO CAMPUS</p>
+        </aside>
     </section>
-<br><br>
-    <h2 class="section-title">Meet Our Faculty</h2>
+
     <section id="faculty" class="section-containers">
-       
-        <br>
+        <div class="faculty-heading">
+            <p class="overview-eyebrow">THE PEOPLE BEHIND THE PROGRAM</p>
+            <h2 class="section-title">Meet Our Faculty</h2>
+            <p>Learn more about the faculty supporting this program.</p>
+        </div>
         <div class="faculty-list">
             <div class="faculty-member">
                 <img src="{% static 'src/boy.jpg' %}" alt="Prof. Arnaldo B. Almirante" class="faculty-photo clickable-photo">
@@ -88,44 +98,43 @@
                 <h3 class="faculty-name"> Prof. Joselito M. Manayon</h3>
                 <p class="faculty-info">Part-Time Instructor</p>
             </div>
-           
+
         </div>
+
     </section>
 
-    <section id="continue" class="section-containerss clearfix">
-        <a href="{% url 'quizbit-drafting' %}" id="openQuiz" class="quiz-btn">START</a>
-    </section>
 
-    
+
+
     <div id="imageModal" class="modal">
         <span id="closeModal" class="close">&times;</span>
         <img class="modal-content" id="modalImage">
     </div>
 
-    
-    <script src="{% static 'scripts/bsit.js' %}"></script> 
+
+    <script src="{% static 'scripts/bsit.js' %}"></script>
 
     <script>
         function toggleDropdown() {
             const dropdown = document.getElementById("dropdown-menu");
             dropdown.style.display = (dropdown.style.display === "block") ? "none" : "block";
         }
-    
+
         // Confirmation prompt for logout
         function confirmLogout() {
             return confirm("Are you sure you want to logout?");
         }
-    
+
         // Close the dropdown if clicked outside
         document.addEventListener("click", function(event) {
             const profileIcon = document.querySelector(".profile-icon");
             const dropdown = document.getElementById("dropdown-menu");
-    
+
             if (!profileIcon.contains(event.target)) {
                 dropdown.style.display = "none";
             }
         });
     </script>
-    
+
 </body>
 </html>

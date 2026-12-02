@@ -217,6 +217,21 @@ function loadQuestion() {
 
     if (currentQuestionIndex < questions.length) {
         const currentQuestion = questions[currentQuestionIndex];
+        const progressLabel = document.getElementById('question-progress');
+        if (progressLabel) {
+            progressLabel.textContent = `Question ${currentQuestionIndex + 1} of ${questions.length}`;
+        }
+        const progressTrack = document.getElementById('quiz-progress');
+        const progressFill = document.getElementById('quiz-progress-fill');
+        if (progressTrack && progressFill) {
+            const progressPercent = Math.round(((currentQuestionIndex + 1) / questions.length) * 100);
+            progressFill.style.width = `${progressPercent}%`;
+            progressTrack.setAttribute('aria-valuenow', String(progressPercent));
+        }
+        document.querySelectorAll('.option').forEach((option) => {
+            option.disabled = false;
+            option.classList.remove('is-correct', 'is-incorrect');
+        });
         document.getElementById('question').textContent = currentQuestion.question;
         document.getElementById('optionA').textContent = "A. " + currentQuestion.options.A;
         document.getElementById('optionB').textContent = "B. " + currentQuestion.options.B;
