@@ -144,6 +144,59 @@ window.addEventListener('keyup', (event) => {
     }
 });
 
+// Let the touch joystick reuse the same movement state as WASD.
+const driveStick = document.getElementById('drive-stick');
+const driveStickBase = driveStick?.querySelector('.drive-stick-base');
+const driveStickThumb = driveStick?.querySelector('.drive-stick-thumb');
+let driveStickPointerId = null;
+
+function updateDriveStick(event) {
+    if (!driveStickBase || !driveStickThumb) return;
+    const bounds = driveStickBase.getBoundingClientRect();
+    const maxOffset = bounds.width * 0.29;
+    const rawX = event.clientX - (bounds.left + bounds.width / 2);
+    const rawY = event.clientY - (bounds.top + bounds.height / 2);
+    const distance = Math.hypot(rawX, rawY);
+    const scale = distance > maxOffset ? maxOffset / distance : 1;
+    const offsetX = rawX * scale;
+    const offsetY = rawY * scale;
+
+    driveStickThumb.style.left = `calc(50% + ${offsetX}px)`;
+    driveStickThumb.style.top = `calc(50% + ${offsetY}px)`;
+    keyState.a = offsetX / maxOffset < -0.24;
+    keyState.d = offsetX / maxOffset > 0.24;
+    keyState.w = offsetY / maxOffset < -0.24;
+    keyState.s = offsetY / maxOffset > 0.24;
+}
+
+function resetDriveStick() {
+    driveStickPointerId = null;
+    driveStick?.classList.remove('is-active');
+    if (driveStickThumb) {
+        driveStickThumb.style.left = '50%';
+        driveStickThumb.style.top = '50%';
+    }
+    keyState.w = keyState.a = keyState.s = keyState.d = false;
+}
+
+driveStick?.addEventListener('pointerdown', (event) => {
+    event.preventDefault();
+    if (driveStickPointerId !== null) return;
+    driveStickPointerId = event.pointerId;
+    driveStick.setPointerCapture(event.pointerId);
+    driveStick.classList.add('is-active');
+    updateDriveStick(event);
+});
+driveStick?.addEventListener('pointermove', (event) => {
+    if (event.pointerId === driveStickPointerId) updateDriveStick(event);
+});
+driveStick?.addEventListener('pointerup', (event) => {
+    if (event.pointerId === driveStickPointerId) resetDriveStick();
+});
+driveStick?.addEventListener('pointercancel', resetDriveStick);
+driveStick?.addEventListener('lostpointercapture', resetDriveStick);
+window.addEventListener('blur', resetDriveStick);
+
 //Create a helper for the shadow camera (optional)
 // const tophelper = new THREE.CameraHelper( toplight.shadow.camera );
 // scene.add( tophelper );
@@ -253,8 +306,23 @@ images.forEach((image) => {
   sprites.push(sprite);
 });
 
-// Event listener for mousedown
-window.addEventListener('mousedown', (event) => {
+let mapPointerActive = false;
+let mapPointerStart = null;
+let mapPointerId = null;
+
+// Track taps on campus signs without treating camera drags as clicks.
+window.addEventListener('pointerdown', (event) => {
+  if (event.target !== renderer.domElement || event.button !== 0) {
+    mapPointerActive = false;
+    clickedSprite = null;
+    mapPointerId = null;
+    return;
+  }
+  if (mapPointerActive) return;
+
+  mapPointerActive = true;
+  mapPointerId = event.pointerId;
+  mapPointerStart = { x: event.clientX, y: event.clientY };
   mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
   mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
 
@@ -268,15 +336,17 @@ window.addEventListener('mousedown', (event) => {
   }
 });
 
-// Event listener for mouseup
-window.addEventListener('mouseup', (event) => {
+// A short pointer tap opens a sign; a swipe remains a camera gesture.
+window.addEventListener('pointerup', (event) => {
+  if (!mapPointerActive || !mapPointerStart || event.pointerId !== mapPointerId) return;
+  const moved = Math.hypot(event.clientX - mapPointerStart.x, event.clientY - mapPointerStart.y);
   mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
   mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
 
   raycaster.setFromCamera(mouse, camera);
 
   const intersects = raycaster.intersectObjects(sprites);
-  if (intersects.length > 0 && intersects[0].object === clickedSprite) {
+  if (moved < 12 && intersects.length > 0 && intersects[0].object === clickedSprite) {
     const link = clickedSprite.userData.link;
     if (link) {
       window.location.href = link;
@@ -284,8 +354,18 @@ window.addEventListener('mouseup', (event) => {
   }
 
   clickedSprite = null;
+  mapPointerActive = false;
+  mapPointerStart = null;
+  mapPointerId = null;
 });
-window.addEventListener('mousemove', (event) => {
+window.addEventListener('pointercancel', () => {
+  clickedSprite = null;
+  mapPointerActive = false;
+  mapPointerStart = null;
+  mapPointerId = null;
+});
+window.addEventListener('pointermove', (event) => {
+    if (event.pointerType !== 'mouse') return;
     mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
     mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
   
