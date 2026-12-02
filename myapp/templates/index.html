@@ -12,19 +12,25 @@
 </head>
 <body>
     <canvas class="webgl"></canvas>
-    <div>
+    <aside class="controls-hint" aria-label="Map controls">
         <ul class="keys">
-            <li><img src="{% static 'src/scroll.png'%}" alt="scroll"><span>Zoom</span> </li>
-            <li class="right-click-icon"><img src="{% static 'src/right_click.png'%}" alt="right" ><span>Pan Camera</span></li>
-            <li><img src="{% static 'src/left_click.png'%}" alt="left"><span>Rotate Camera</span> </li>
-            <li><img src="{% static 'src/w_key.png'%}" alt="W"><span>Forward</span></li>
-            <li><img src="{% static 'src/a_key.png'%}" alt="A"><img src="{% static 'src/d_key.png' %}" alt="D"><span>Left and Right</span></li>
-            <li><img src="{% static 'src/s_key.png'%}" alt="S"><span>Reverse</span> </li>
-            <li></li>
+            <li><img src="{% static 'src/scroll.png'%}" alt=""><span>Zoom</span></li>
+            <li class="right-click-icon"><img src="{% static 'src/right_click.png'%}" alt=""><span>Pan camera</span></li>
+            <li><img src="{% static 'src/left_click.png'%}" alt=""><span>Rotate map</span></li>
+            <li><img src="{% static 'src/w_key.png'%}" alt=""><span>Move forward</span></li>
+            <li><span class="key-pair"><img src="{% static 'src/a_key.png'%}" alt=""><img src="{% static 'src/d_key.png' %}" alt=""></span><span>Steer</span></li>
+            <li><img src="{% static 'src/s_key.png'%}" alt=""><span>Move backward</span></li>
         </ul>
-    </div>
+    </aside>
 
     <div class="courses-container">
+        <div class="courses-heading">
+            <div>
+                <p class="eyebrow">CAMPUS QUEST</p>
+                <h2>Explore programs</h2>
+            </div>
+            <p class="courses-hint">Choose a program to visit its campus area.</p>
+        </div>
         <div class="courses-wrapper">
            
             <a href="{% url 'overviewbsit' %}" class="course-link">
@@ -105,23 +111,22 @@
     </div>
 
     <div class="burger-icon">
-    <label class="burger" for="burger">
-    <input class="line" type="checkbox" id="burger" />
+        <input class="burger-toggle" type="checkbox" id="burger" aria-label="Toggle map controls">
+        <label class="burger" for="burger" aria-hidden="true"><span class="burger-line"></span></label>
         <div class="box-container">
-            <div class="box" onclick="toggleImage(this)" title="Map Overview">
-                <img src="{% static 'src/map.png'%}" alt="Map" class="image map" />
-                <img src="{% static 'src/car.png'%}" alt="Car" class="image car hidden" />
-            </div>
-            <div class="box" onclick="toggleImage(this)" title="Free Roam">
-                <img src="{% static 'src/camera.png'%}" alt="Camera" class="camera" />
-                <img src="{% static 'src/camera-active.png'%}" alt="Camera Active" class="camera-active hidden" />
-            </div>
-            <div class="box" onclick="toggleImage(this)" title="Menu">
-                <img src="{% static 'src/menu-active.png'%}" alt="Menu" class="menu" />
-                <img src="{% static 'src/menu.png'%}" alt="Menu Active" class="menu-active hidden" />
-            </div>
+            <button class="box" type="button" aria-label="Toggle map overview" title="Map overview">
+                <img src="{% static 'src/map.png'%}" alt="Map" class="image map">
+                <img src="{% static 'src/car.png'%}" alt="Car" class="image car hidden">
+            </button>
+            <button class="box" type="button" aria-label="Toggle free roam camera" title="Free roam">
+                <img src="{% static 'src/camera.png'%}" alt="Camera" class="camera">
+                <img src="{% static 'src/camera-active.png'%}" alt="Camera active" class="camera-active hidden">
+            </button>
+            <button class="box" type="button" aria-label="Toggle program menu" title="Programs">
+                <img src="{% static 'src/menu-active.png'%}" alt="Menu" class="menu">
+                <img src="{% static 'src/menu.png'%}" alt="Menu active" class="menu-active hidden">
+            </button>
         </div>
-    </label>
     </div>
 
 

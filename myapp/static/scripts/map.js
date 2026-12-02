@@ -400,7 +400,7 @@ function toggleImage(box) {
 
             // Show the right-click icon
             if (rightClickIcon) {
-                rightClickIcon.style.display = "inline";
+                rightClickIcon.style.display = "flex";
             }
         }
     } 
@@ -437,6 +437,11 @@ function toggleImage(box) {
             console.log("Menu activated");
         }
     }
+
+    const activeIcon = box.querySelector(
+        ".car:not(.hidden), .camera-active:not(.hidden), .menu-active:not(.hidden)"
+    );
+    box.setAttribute("aria-pressed", String(Boolean(activeIcon)));
 }
 
 // Add event listener for the toggle
