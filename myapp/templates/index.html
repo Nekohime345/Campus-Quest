@@ -17,6 +17,7 @@
 <body>
     <canvas class="webgl"></canvas>
     <aside class="controls-hint" aria-label="Map controls">
+        <h2 class="controls-title">Map controls</h2>
         <ul class="keys">
             <li><img src="{% static 'src/scroll.png'%}" alt=""><span>Zoom</span></li>
             <li class="right-click-icon"><img src="{% static 'src/right_click.png'%}" alt=""><span>Pan camera</span></li>
@@ -27,13 +28,15 @@
         </ul>
     </aside>
 
-    <div class="courses-container">
+    <button class="courses-backdrop" type="button" aria-label="Close programs menu" tabindex="-1"></button>
+    <section class="courses-container" id="program-menu" role="dialog" aria-modal="true" aria-labelledby="program-menu-title" aria-hidden="true" tabindex="-1">
         <div class="courses-heading">
             <div>
                 <p class="eyebrow">CAMPUS QUEST</p>
-                <h2>Explore programs</h2>
+                <h2 id="program-menu-title">Explore programs</h2>
             </div>
             <p class="courses-hint">Choose a program to visit its campus area.</p>
+            <button class="program-close" type="button" aria-label="Close programs menu">&times;</button>
         </div>
         <div class="courses-wrapper">
            
@@ -92,12 +95,12 @@
                 <div class="course-box">BSHM</div>
             </a>
         </div>
-    </div>
+    </section>
 
 
 
     <div class="header-container">
-        <a href="#" class="home-link">
+        <a href="{% url 'home' %}" class="home-link" aria-label="Go to home">
             <img src="{% static 'src/logo1.png' %}" alt="Back to Overview" class="back-image">
         </a>
         <h1 class="quiz-title">
@@ -121,14 +124,17 @@
             <button class="box" type="button" aria-label="Toggle map overview" title="Map overview">
                 <img src="{% static 'src/map.png'%}" alt="Map" class="image map">
                 <img src="{% static 'src/car.png'%}" alt="Car" class="image car hidden">
+                <span class="tool-label">Map view</span>
             </button>
             <button class="box" type="button" aria-label="Toggle free roam camera" title="Free roam">
                 <img src="{% static 'src/camera.png'%}" alt="Camera" class="camera">
                 <img src="{% static 'src/camera-active.png'%}" alt="Camera active" class="camera-active hidden">
+                <span class="tool-label">Free roam</span>
             </button>
-            <button class="box" type="button" aria-label="Toggle program menu" title="Programs">
+            <button class="box program-menu-toggle" type="button" aria-label="Toggle program menu" aria-controls="program-menu" aria-expanded="false" title="Programs">
                 <img src="{% static 'src/menu-active.png'%}" alt="Menu" class="menu">
                 <img src="{% static 'src/menu.png'%}" alt="Menu active" class="menu-active hidden">
+                <span class="tool-label">Programs</span>
             </button>
         </div>
     </div>

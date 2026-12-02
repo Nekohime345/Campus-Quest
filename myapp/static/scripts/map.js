@@ -334,6 +334,81 @@ if (rightClickIcon) {
     rightClickIcon.style.display = "none"; // Hide by default
 }
 
+const coursesContainer = document.querySelector(".courses-container");
+const coursesBackdrop = document.querySelector(".courses-backdrop");
+const programMenuButton = document.querySelector(".program-menu-toggle");
+let coursesCloseTimer;
+
+function setProgramsMenu(open, restoreFocus = false) {
+    if (!coursesContainer || !coursesBackdrop || !programMenuButton) return;
+
+    clearTimeout(coursesCloseTimer);
+    const menuImage = programMenuButton.querySelector(".menu");
+    const menuActiveImage = programMenuButton.querySelector(".menu-active");
+
+    if (open) {
+        coursesContainer.style.display = "block";
+        coursesContainer.classList.remove("hide");
+        coursesContainer.classList.add("show");
+        coursesContainer.setAttribute("aria-hidden", "false");
+        coursesBackdrop.classList.add("is-open");
+        document.body.classList.add("program-menu-open");
+        menuImage.classList.add("hidden");
+        menuActiveImage.classList.remove("hidden");
+        programMenuButton.setAttribute("aria-expanded", "true");
+        programMenuButton.setAttribute("aria-pressed", "true");
+
+        requestAnimationFrame(() => {
+            coursesContainer.querySelector(".program-close")?.focus({ preventScroll: true });
+        });
+        return;
+    }
+
+    coursesContainer.classList.remove("show");
+    coursesContainer.classList.add("hide");
+    coursesContainer.setAttribute("aria-hidden", "true");
+    coursesBackdrop.classList.remove("is-open");
+    document.body.classList.remove("program-menu-open");
+    menuImage.classList.remove("hidden");
+    menuActiveImage.classList.add("hidden");
+    programMenuButton.setAttribute("aria-expanded", "false");
+    programMenuButton.setAttribute("aria-pressed", "false");
+
+    coursesCloseTimer = window.setTimeout(() => {
+        if (coursesContainer.getAttribute("aria-hidden") === "true") {
+            coursesContainer.style.display = "none";
+            coursesContainer.classList.remove("hide");
+        }
+    }, 600);
+
+    if (restoreFocus) programMenuButton.focus({ preventScroll: true });
+}
+
+coursesBackdrop?.addEventListener("click", () => setProgramsMenu(false, true));
+coursesContainer?.querySelector(".program-close")?.addEventListener("click", () => setProgramsMenu(false, true));
+document.addEventListener("keydown", (event) => {
+    if (!coursesContainer?.classList.contains("show")) return;
+
+    if (event.key === "Escape") {
+        event.preventDefault();
+        setProgramsMenu(false, true);
+        return;
+    }
+
+    if (event.key === "Tab") {
+        const focusable = [...coursesContainer.querySelectorAll("a[href], button:not([disabled])")];
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last?.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first?.focus();
+        }
+    }
+});
+
 function toggleImage(box) {
     const mapImage = box.querySelector(".map");
     const carImage = box.querySelector(".car");
@@ -343,6 +418,8 @@ function toggleImage(box) {
     const menuActiveImage = box.querySelector(".menu-active");
 
     if (mapImage && carImage) {
+        if (!model) return;
+
         if (mapImage.classList.contains("hidden")) {
             // Show the map image
             mapImage.classList.remove("hidden");
@@ -405,37 +482,7 @@ function toggleImage(box) {
         }
     } 
     else if (menuImage && menuActiveImage) {
-        const coursesContainer = document.querySelector('.courses-container'); // Select the courses container
-    
-        // Toggle the menu icon
-        if (menuImage.classList.contains("hidden")) {
-            // Deactivate menu
-            menuImage.classList.remove("hidden");
-            menuActiveImage.classList.add("hidden");
-    
-            // Hide the courses-container with animation
-            if (coursesContainer.classList.contains('show')) {
-                coursesContainer.classList.remove('show');
-                coursesContainer.classList.add('hide');
-                // Wait for the animation to complete before fully hiding
-                setTimeout(() => {
-                    coursesContainer.style.display = 'none';
-                }, 600); // Match the bounceOut animation duration (600ms)
-            }
-    
-            console.log("Menu deactivated");
-        } else {
-            // Activate menu
-            menuImage.classList.add("hidden");
-            menuActiveImage.classList.remove("hidden");
-    
-            // Show the courses-container with animation
-            coursesContainer.style.display = 'block'; // Make it visible
-            coursesContainer.classList.remove('hide');
-            coursesContainer.classList.add('show');
-    
-            console.log("Menu activated");
-        }
+        setProgramsMenu(programMenuButton.getAttribute("aria-expanded") !== "true");
     }
 
     const activeIcon = box.querySelector(
