@@ -77,25 +77,40 @@ body {
 .campus-text { color: #fff; font-size: clamp(14px, 2vw, 21px); }
 .quest-text { color: var(--leaf); font-size: clamp(12px, 1.6vw, 17px); }
 
-.profile-icon {
-    position: relative;
-    display: grid;
-    place-items: center;
-    flex: 0 0 auto;
-    width: 44px;
-    height: 44px;
-    margin-left: 12px;
-    color: white;
-    font-size: 27px;
-    cursor: pointer;
-    border-radius: 50%;
-    transition: background-color 160ms ease, transform 160ms ease;
+.main-nav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
 }
-.profile-icon:hover, .profile-icon:focus-within {
-    background: rgba(255, 255, 255, 0.14);
+.nav-programs, .profile-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 42px;
+    padding: 0 15px;
+    color: var(--paper);
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid var(--glass-border);
+    border-radius: 999px;
+    font-family: "Manrope", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    transition: background 150ms ease, border-color 150ms ease, transform 150ms ease;
+}
+.nav-programs:hover, .profile-icon:hover,
+.nav-programs:focus-visible, .profile-icon:focus-visible,
+.nav-programs[aria-expanded="true"], .profile-icon[aria-expanded="true"] {
+    color: var(--forest-deep);
+    background: var(--leaf);
+    border-color: var(--leaf);
     transform: translateY(-1px);
 }
-.profile-icon .dropdown-menu {
+.nav-programs i, .profile-icon i { font-size: 16px; }
+.account-menu { position: relative; }
+.account-menu .profile-icon { margin: 0; width: auto; height: 42px; }
+.account-menu .dropdown-menu {
     position: absolute;
     top: calc(100% + 10px);
     right: 0;
@@ -108,7 +123,6 @@ body {
     box-shadow: 0 16px 38px rgba(0, 0, 0, 0.3);
     z-index: 12;
 }
-.profile-icon:hover .dropdown-menu { display: block; }
 .dropdown-menu a {
     display: block;
     padding: 11px 13px;
@@ -410,7 +424,16 @@ body {
     .quiz-title { gap: 7px; margin-left: 10px; }
     .campus-text { font-size: clamp(12px, 3.4vw, 16px); }
     .quest-text { font-size: clamp(10px, 2.8vw, 13px); }
-    .profile-icon { width: 40px; height: 40px; margin-left: 4px; font-size: 24px; }
+    .main-nav { gap: 7px; }
+    .nav-programs, .account-menu .profile-icon { width: 42px; min-height: 42px; height: 42px; padding: 0; }
+    .nav-programs span, .account-menu .profile-icon span {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
     .controls-hint { left: 12px; bottom: max(12px, env(safe-area-inset-bottom)); padding: 10px; border-radius: 14px; }
     .keys { grid-template-columns: repeat(2, minmax(95px, auto)); gap: 7px 11px; }
     .keys li { gap: 6px; min-height: 22px; font-size: 10px; }
@@ -430,6 +453,7 @@ body {
 }
 
 @media (max-width: 390px) {
+    .main-nav { gap: 5px; }
     .controls-hint { max-width: calc(100vw - 82px); }
     .keys { grid-template-columns: 1fr; gap: 5px; }
     .keys li:nth-child(3), .keys li:nth-child(4), .keys li:nth-child(5), .keys li:nth-child(6) { display: none; }

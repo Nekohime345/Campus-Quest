@@ -337,7 +337,9 @@ if (rightClickIcon) {
 const coursesContainer = document.querySelector(".courses-container");
 const coursesBackdrop = document.querySelector(".courses-backdrop");
 const programMenuButton = document.querySelector(".program-menu-toggle");
+const programNavButton = document.querySelector(".nav-programs");
 let coursesCloseTimer;
+let programMenuOpener;
 
 function setProgramsMenu(open, restoreFocus = false) {
     if (!coursesContainer || !coursesBackdrop || !programMenuButton) return;
@@ -347,6 +349,7 @@ function setProgramsMenu(open, restoreFocus = false) {
     const menuActiveImage = programMenuButton.querySelector(".menu-active");
 
     if (open) {
+        programMenuOpener = document.activeElement;
         coursesContainer.style.display = "block";
         coursesContainer.classList.remove("hide");
         coursesContainer.classList.add("show");
@@ -357,6 +360,7 @@ function setProgramsMenu(open, restoreFocus = false) {
         menuActiveImage.classList.remove("hidden");
         programMenuButton.setAttribute("aria-expanded", "true");
         programMenuButton.setAttribute("aria-pressed", "true");
+        programNavButton?.setAttribute("aria-expanded", "true");
 
         requestAnimationFrame(() => {
             coursesContainer.querySelector(".program-close")?.focus({ preventScroll: true });
@@ -373,6 +377,7 @@ function setProgramsMenu(open, restoreFocus = false) {
     menuActiveImage.classList.add("hidden");
     programMenuButton.setAttribute("aria-expanded", "false");
     programMenuButton.setAttribute("aria-pressed", "false");
+    programNavButton?.setAttribute("aria-expanded", "false");
 
     coursesCloseTimer = window.setTimeout(() => {
         if (coursesContainer.getAttribute("aria-hidden") === "true") {
@@ -381,9 +386,10 @@ function setProgramsMenu(open, restoreFocus = false) {
         }
     }, 600);
 
-    if (restoreFocus) programMenuButton.focus({ preventScroll: true });
+    if (restoreFocus) (programMenuOpener?.isConnected ? programMenuOpener : programMenuButton).focus({ preventScroll: true });
 }
 
+programNavButton?.addEventListener("click", () => setProgramsMenu(true));
 coursesBackdrop?.addEventListener("click", () => setProgramsMenu(false, true));
 coursesContainer?.querySelector(".program-close")?.addEventListener("click", () => setProgramsMenu(false, true));
 document.addEventListener("keydown", (event) => {

@@ -107,14 +107,23 @@
             <span class="campus-text">Campus</span> 
             <span class="quest-text">Quest</span>
         </h1>
-        
-        <div class="profile-icon" onclick="toggleDropdown()">
-            <i class="fas fa-user-circle"></i>
-            <div id="dropdown-menu" class="dropdown-menu">
-                <a href="{% url 'profile' %}">Profile</a>
-                <a href="{% url 'logout' %}" onclick="return confirmLogout()">Logout</a>
-            </div>            
-        </div>
+
+        <nav class="main-nav" aria-label="Main navigation">
+            <button class="nav-programs" type="button" aria-controls="program-menu" aria-expanded="false">
+                <i class="fas fa-grip" aria-hidden="true"></i>
+                <span>Programs</span>
+            </button>
+            <div class="account-menu">
+                <button class="profile-icon" id="account-toggle" type="button" aria-label="Open account menu" aria-controls="dropdown-menu" aria-expanded="false" onclick="toggleDropdown()">
+                    <i class="fas fa-user-circle" aria-hidden="true"></i>
+                    <span>Account</span>
+                </button>
+                <div id="dropdown-menu" class="dropdown-menu" role="menu" aria-labelledby="account-toggle">
+                    <a role="menuitem" href="{% url 'profile' %}">Profile</a>
+                    <a role="menuitem" href="{% url 'logout' %}" onclick="return confirmLogout()">Logout</a>
+                </div>
+            </div>
+        </nav>
     </div>
 
     <div class="burger-icon">
@@ -144,7 +153,11 @@
     <script>
         function toggleDropdown() {
             const dropdown = document.getElementById("dropdown-menu");
-            dropdown.style.display = (dropdown.style.display === "block") ? "none" : "block";
+            const button = document.getElementById("account-toggle");
+            const isOpen = dropdown.style.display !== "block";
+            dropdown.style.display = isOpen ? "block" : "none";
+            button.setAttribute("aria-expanded", String(isOpen));
+            button.setAttribute("aria-label", isOpen ? "Close account menu" : "Open account menu");
         }
     
         // Confirmation prompt for logout
@@ -154,11 +167,22 @@
     
         // Close the dropdown if clicked outside
         document.addEventListener("click", function(event) {
-            const profileIcon = document.querySelector(".profile-icon");
+            const accountMenu = document.querySelector(".account-menu");
             const dropdown = document.getElementById("dropdown-menu");
-    
-            if (!profileIcon.contains(event.target)) {
+            const button = document.getElementById("account-toggle");
+
+            if (!accountMenu.contains(event.target)) {
                 dropdown.style.display = "none";
+                button.setAttribute("aria-expanded", "false");
+                button.setAttribute("aria-label", "Open account menu");
+            }
+        });
+
+        document.addEventListener("keydown", function(event) {
+            const dropdown = document.getElementById("dropdown-menu");
+            if (event.key === "Escape" && dropdown.style.display === "block") {
+                toggleDropdown();
+                document.getElementById("account-toggle").focus();
             }
         });
     </script>
